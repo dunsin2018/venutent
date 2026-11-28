@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23FAF8F2'/%3E%3Cpath d='M9 38 L24 11 L39 38' fill='none' stroke='%231B1F1D' stroke-width='3.5' stroke-linecap='square'/%3E%3Cpath d='M17 29 H31' stroke='%238A5E1F' stroke-width='3.5'/%3E%3C/svg%3E" />
+<title>VenuTent — Digital Table Tents &amp; TV Digital Signage for Bars and Restaurants</title>
+<meta name="description" content="VenuTent is a Canadian venue signage system: digital table tents and TV signage for bars and restaurants, controlled from one phone app. Launching first in Niagara, Ontario." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  color-scheme: light;
+  --paper:#F4F1EA; --paper-raise:#FFFFFF; --paper-sink:#ECE7DA;
+  --ink:#14161A; --ink-soft:#4B4F55; --ink-faint:#7C8078;
+  --line:#E0DACB; --line-strong:#C9C0AA;
+  --accent:#8A5E1F; --accent-bright:#C99A4A; --accent-hover:#6F4B16; --accent-soft:#F1E8D3; --accent-on:#FFF8E8;
+  --black:#0E0E10; --black-raise:#17181B; --black-line:#2A2B2F;
+  --device:#101214; --device-line:#2A302E;
+  --good:#2F6B3E;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --paper:#131614; --paper-raise:#1A1E1C; --paper-sink:#0E1110;
+    --ink:#EDE9DE; --ink-soft:#B8BFB9; --ink-faint:#8A948E;
+    --line:#2B322E; --line-strong:#3A423D;
+    --accent:#C99A4A; --accent-hover:#D9AC5C; --accent-soft:#2A2416;
+    --good:#7BC48D;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{animation:none!important;transition:none!important} }
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,sans-serif;font-size:1rem;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{margin:0;line-height:1.08;font-weight:800;letter-spacing:-0.03em}
+p{margin:0}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:76rem;margin:0 auto;padding:0 2rem}
+@media (max-width:40rem){.wrap{padding:0 1.25rem}}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.serif{font-family:"Newsreader",Georgia,serif}
+
+/* Logo lockup */
+.logo-lockup{display:inline-flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none}
+.logo-mark{flex:0 0 auto;display:block}
+.logo-type{font-weight:800;font-size:1.15rem;letter-spacing:-0.02em;line-height:1;color:var(--ink)}
+.logo-type span{font-weight:500;color:var(--ink-soft)}
+.logo-lockup.on-dark{color:#F3EDDD}.logo-lockup.on-dark .logo-type{color:#F3EDDD}.logo-lockup.on-dark .logo-type span{color:#B9BEB6}
+
+/* Device brand marks — the VenuTent logo ON the devices */
+.venu-badge{position:absolute;left:.5rem;bottom:.45rem;display:inline-flex;align-items:center;gap:.32rem;font-size:.52rem;font-weight:800;letter-spacing:.04em;color:rgba(255,255,255,.92);background:rgba(0,0,0,.28);padding:.18rem .42rem .18rem .3rem;border-radius:999px;line-height:1;pointer-events:none;z-index:3}
+.venu-badge svg{display:block}
+.venu-badge.on-light{color:#1B1F1D;background:rgba(255,255,255,.35)}
+.venu-idle{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;text-align:center;width:100%;height:100%}
+.venu-idle .vt-word{font-weight:800;letter-spacing:-0.01em;line-height:1}
+.venu-idle .vt-sub{font-family:"IBM Plex Mono",monospace;font-size:.55rem;letter-spacing:.22em;text-transform:uppercase;opacity:.65}
+.tent-base{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.5rem .4rem .55rem;color:#EDE9DE;font-size:.62rem;font-weight:800;letter-spacing:.05em}
+.tent-base small{font-weight:500;color:#8A948E;font-size:.52rem;letter-spacing:.08em}
+
+/* Internal review strip */
+.review-strip{background:#14161A;color:#E8D9B0;text-align:center;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;padding:.5rem 1rem}
+.review-strip strong{color:#fff}
+
+/* Ticker claim bar — Plugin-style marquee strip, VenuTent brass */
+.ticker{background:var(--accent-bright);color:#1B1408;overflow:hidden;border-bottom:1px solid rgba(0,0,0,.15)}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 36s linear infinite;padding:.5rem 0}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;padding:0 1.4rem;display:inline-flex;align-items:center;gap:1.4rem}
+.ticker-track span::after{content:"+";font-weight:500;opacity:.6}
+.ticker-track a{color:#1B1408;text-decoration:underline}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:var(--paper-raise);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.nav-links{display:flex;gap:1.6rem;align-items:center}
+.nav-links a{color:var(--ink);text-decoration:none;font-size:.9rem;font-weight:600}
+.nav-links a:hover{color:var(--accent)}
+@media (max-width:62rem){.nav-links{display:none}}
+.nav-cta{display:flex;gap:.55rem;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.8rem;padding:.6rem 1.3rem;border-radius:999px;font-weight:700;font-size:.92rem;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--paper);transition:background .15s ease,border-color .15s ease,color .15s ease;white-space:nowrap}
+.btn:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:#fff}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+.btn-outline:hover{background:var(--paper-sink);border-color:var(--ink);color:var(--ink)}
+.btn-brass{background:var(--accent-bright);border-color:var(--accent-bright);color:#1B1408}
+.btn-brass:hover{background:#DDB26A;border-color:#DDB26A;color:#1B1408}
+.btn-light{background:transparent;color:#F3EDDD;border-color:rgba(243,237,221,.45)}
+.btn-light:hover{background:rgba(255,255,255,.1);border-color:#F3EDDD;color:#F3EDDD}
+.btn-sm{min-height:2.45rem;padding:.4rem 1rem;font-size:.86rem}
+@media (max-width:30rem){.nav-cta .btn-outline{display:none}}
+
+/* Hero — light, product-forward, devices front and centre */
+.hero{position:relative;overflow:hidden;background:var(--paper);padding:1.15rem 0 0}
+.hero-waves{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hero-grid{position:relative;display:block;max-width:58rem}
+.hero-intro{max-width:58rem}
+.hero-eyebrow{font-size:.86rem;color:var(--ink-soft);display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.hero-eyebrow b{color:var(--ink);font-weight:800}
+.hero-eyebrow i{font-style:normal;color:var(--line-strong)}
+.hero h1{font-size:clamp(2.3rem,4.4vw,3.5rem);line-height:.98;margin-top:.55rem}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{margin-top:.75rem;font-size:1.06rem;line-height:1.45;color:var(--ink-soft);max-width:60ch}
+.hero .lede strong{color:var(--ink)}
+.hero-pill{margin-top:.85rem;display:flex;align-items:center;background:var(--paper-raise);border:1px solid var(--line-strong);border-radius:999px;padding:.35rem .35rem .35rem 1.2rem;max-width:30rem;gap:.6rem}
+.hero-pill span{flex:1;font-size:.92rem;color:var(--ink-faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-note{margin-top:.55rem;font-size:.82rem;color:var(--ink-faint);max-width:46ch}
+.hero-note strong{color:var(--ink)}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.rise{animation:riseIn .7s cubic-bezier(.22,.8,.32,1) both}
+.rise-1{animation-delay:.05s}.rise-2{animation-delay:.16s}.rise-3{animation-delay:.28s}
+
+/* Hero device stage — all four groupings front and centre */
+.hero-stage-grid{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.15rem;align-items:stretch}
+@media (max-width:64rem){.hero-stage-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:36rem){.hero-stage-grid{grid-template-columns:1fr}}
+.hero-group{background:var(--paper-raise);border:1px solid var(--line);border-radius:18px;padding:.8rem .9rem .85rem;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+.hero-group::before{content:"";position:absolute;inset:auto -10% -30% -10%;height:55%;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(201,154,74,.22),transparent 70%);pointer-events:none}
+.hero-group-visual{position:relative;height:9.2rem;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.2rem}
+.hero-group h3{font-size:1rem;letter-spacing:-0.01em;margin-top:.55rem;position:relative}
+.hero-group p{font-size:.8rem;color:var(--ink-soft);line-height:1.45;margin-top:.2rem;position:relative;max-width:26ch}
+.hero-glow{position:absolute;inset:auto 0 0 0;height:70%;background:radial-gradient(ellipse 60% 55% at 50% 60%,rgba(201,154,74,.28),transparent 70%)}
+.hero-tent{position:relative;width:7.4rem;background:var(--device);border-radius:12px 12px 7px 7px;padding:.5rem .5rem 0;box-shadow:0 20px 36px rgba(20,16,8,.24)}
+.hero-tent .ht-screen{position:relative;border-radius:6px;aspect-ratio:4/4.6;background:#22483A;color:#EAF3E4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.5rem;overflow:hidden}
+.hero-tent .ht-screen .k{font-family:"IBM Plex Mono",monospace;font-size:.46rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.hero-tent .ht-screen .h{font-family:"Newsreader",serif;font-weight:500;font-size:1.05rem;line-height:1.05;margin-top:.25rem}
+.hero-tent .ht-screen .s{font-size:.6rem;margin-top:.25rem;opacity:.92;line-height:1.35}
+.hero-tv-wrap{position:relative;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:.5rem}
+.hero-tv-wrap .mini-tv{width:8rem;flex:0 0 auto}
+.hero-tv-wrap .mini-phone{width:3.1rem;margin-left:-1.7rem;margin-bottom:-.2rem;position:relative;z-index:2;transform:rotate(2deg)}
+.hero-tv-wrap .mini-stick{height:4.4rem}
+.hero-suite{display:flex;align-items:flex-end;gap:.45rem;justify-content:center}
+.hero-suite .mini-tent{width:4.2rem}
+.hero-suite .mini-tv{width:5.8rem}
+.hero-cap{position:relative;text-align:left;margin:1.4rem 0 2.6rem;max-width:76rem}
+.hero-cap h3{font-size:1.25rem;letter-spacing:-0.01em}
+.hero-cap p{color:var(--ink-soft);font-size:.95rem;margin-top:.25rem;max-width:52ch}
+
+/* Three product blocks under hero */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;padding:0 0 4rem}
+@media (max-width:56rem){.trio{grid-template-columns:1fr}}
+.trio-card{background:var(--paper-raise);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem 1.4rem 1.5rem}
+.trio-card .tc-visual{height:11.5rem;display:flex;align-items:flex-end;justify-content:center;margin-bottom:1.1rem;position:relative}
+.trio-card h3{font-size:1.3rem}
+.trio-card p{color:var(--ink-soft);font-size:.94rem;margin-top:.45rem;line-height:1.6}
+.trio-card a{font-weight:700;font-size:.9rem;display:inline-block;margin-top:.7rem}
+/* mini devices */
+.mini-tent{width:7.2rem;background:var(--device);border-radius:9px 9px 6px 6px;padding:.4rem .4rem 0;box-shadow:0 14px 28px rgba(20,16,8,.2)}
+.mini-tent .mt-screen{position:relative;border-radius:4px;aspect-ratio:4/4.4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.45rem;overflow:hidden}
+.mini-tent .mt-screen .h{font-family:"Newsreader",serif;font-size:.86rem;line-height:1.1}
+.mini-tent .mt-screen .k{font-family:"IBM Plex Mono",monospace;font-size:.44rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.mini-tent .tent-base{padding:.35rem .2rem .4rem;font-size:.5rem}
+.mini-tent.dual{width:5.6rem;transform:perspective(300px) rotateY(-16deg)}
+.mini-tv{width:13rem;max-width:80%}
+.mini-tv .mtv-frame{background:var(--device);border-radius:8px;padding:.45rem}
+.mini-tv .mtv-screen{position:relative;border-radius:4px;aspect-ratio:16/9.4;background:#101820;color:#F3EDDD;overflow:hidden}
+.mini-tv .mtv-stand{width:34%;height:.55rem;background:var(--device);margin:0 auto;border-radius:0 0 4px 4px}
+.mini-phone{width:4.6rem;background:var(--device);border-radius:12px;padding:.32rem;box-shadow:0 12px 24px rgba(20,16,8,.22)}
+.mini-phone .mp-in{background:var(--paper-raise);border-radius:8px;padding:.45rem .4rem;color:var(--ink)}
+.mini-phone .mp-in .a{font-size:.5rem;font-weight:800;letter-spacing:.08em;display:flex;align-items:center;gap:.25rem}
+.mini-phone .mp-in .row{height:.42rem;border-radius:2px;background:var(--paper-sink);margin-top:.32rem}
+.mini-phone .mp-in .row.on{background:var(--accent-soft);border:1px solid var(--accent)}
+.mini-phone .mp-in .push{margin-top:.4rem;background:var(--ink);color:var(--paper);font-size:.48rem;font-weight:700;text-align:center;border-radius:3px;padding:.28rem}
+.mini-stick{width:1.5rem;height:6.4rem;background:var(--device);border-radius:5px;color:#EDE9DE;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;box-shadow:0 12px 24px rgba(20,16,8,.22)}
+.mini-stick span{writing-mode:vertical-rl;font-size:.55rem;font-weight:800;letter-spacing:.14em}
+.suite-visual{display:flex;align-items:flex-end;gap:.9rem;justify-content:center}
+
+/* Black demo section — Four Easy Steps */
+.black-sec{background:var(--black);color:#F3EDDD;padding:4.5rem 0}
+.black-sec .k-label{color:var(--accent-bright)}
+.k-label{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:.55rem;font-weight:500}
+.k-label::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent-bright);flex:0 0 auto}
+.black-sec h2,.light-sec h2{font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.02;margin-top:.9rem}
+.demo-grid2{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start;margin-top:2.2rem}
+@media (max-width:56rem){.demo-grid2{grid-template-columns:1fr}}
+.demo-photo{background:#17181B;border:1px solid var(--black-line);border-radius:var(--radius);padding:1.2rem}
+.demo-photo .dp-note{font-size:.85rem;color:#9A9484;margin-top:.9rem;line-height:1.55}
+.steps-list{list-style:none;margin:0;padding:0}
+.steps-list li{display:flex;gap:1.1rem;align-items:center;padding:1.05rem 0;border-top:1px solid var(--black-line)}
+.steps-list li:first-child{border-top:0;padding-top:0}
+.steps-list .n{flex:0 0 2.3rem;width:2.3rem;height:2.3rem;border:1.5px solid var(--accent-bright);color:var(--accent-bright);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem}
+.steps-list .t{font-weight:700;font-size:1.05rem;color:#F3EDDD}
+.steps-list .d{font-size:.88rem;color:#A79E8A;display:block;font-weight:400;margin-top:.1rem}
+.demo-cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.6rem}
+
+/* Animated product story (inside demo section) */
+.story{margin-top:3.5rem;border-top:1px solid var(--black-line);padding-top:2.5rem}
+.story h3{font-size:1.5rem;color:#FBF7EA}
+.story .story-sub{color:#CFC8B4;margin-top:.6rem;max-width:58ch;line-height:1.6;font-size:.95rem}
+.story-stage{display:grid;grid-template-columns:15.5rem 1fr 15.5rem;gap:1.5rem;align-items:start;margin-top:2rem}
+@media (max-width:64rem){.story-stage{grid-template-columns:1fr 1fr}.story-col-staff{grid-column:1/-1}}
+@media (max-width:36rem){.story-stage{grid-template-columns:1fr}}
+.story-cap{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#9A9484;margin-bottom:.6rem;display:block}
+.s-phone{background:#0B0E0D;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:.55rem}
+.s-phone-in{background:#FAF8F2;border-radius:14px;padding:.85rem .75rem;color:#1B1F1D}
+.s-phone-in .a{font-size:.66rem;font-weight:800;letter-spacing:.06em;display:flex;align-items:center;gap:.35rem}
+.s-phone-in .b{font-size:.62rem;color:#7C8681;margin-bottom:.55rem}
+.s-chip{border:1px solid #E2DCCF;border-radius:5px;padding:.42rem .5rem;font-size:.68rem;font-weight:700;margin-bottom:.38rem;background:#fff;transition:all .35s ease}
+.s-chip small{display:block;font-weight:500;color:#7C8681;font-size:.6rem}
+.s-phone-in .s-push{margin-top:.55rem;background:#1B1F1D;color:#FAF8F2;text-align:center;border-radius:5px;padding:.5rem;font-size:.7rem;font-weight:700;transition:all .35s ease}
+.story-stage[data-step="1"] .s-chip-special{border-color:#8A5E1F;background:#F1E8D3;transform:scale(1.03)}
+.story-stage[data-step="1"] .s-push,.story-stage[data-step="2"] .s-push{background:#8A5E1F}
+.s-tv{background:#0B0E0D;border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:.5rem}
+.s-tv-in,.s-tent-in{position:relative;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:background .5s ease,color .5s ease;padding:.8rem;overflow:hidden}
+.s-tv-in{aspect-ratio:16/7.4}
+.s-tv-in .k,.s-tent-in .k{font-family:"IBM Plex Mono",monospace;font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.s-tv-in .h{font-family:"Newsreader",serif;font-size:1.45rem;line-height:1.1;margin-top:.2rem}
+.s-tv-in .s{font-size:.7rem;margin-top:.2rem;opacity:.9}
+.s-tents{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.s-tent{background:#0B0E0D;border:1px solid rgba(255,255,255,.14);border-radius:6px;padding:.38rem .38rem 0}
+.s-tent-in{aspect-ratio:4/3.3}
+.s-tent-in .h{font-family:"Newsreader",serif;font-size:.92rem;line-height:1.12;margin-top:.15rem}
+.s-tent-in .s{font-size:.58rem;margin-top:.15rem;opacity:.9;line-height:1.35}
+.s-tent .tent-base{padding:.35rem .2rem .45rem;font-size:.52rem}
+.s-tent-btns{display:none;gap:.3rem;margin-top:.45rem;width:100%}
+.s-tent-btns span{flex:1;border:1px solid rgba(255,255,255,.4);border-radius:4px;font-size:.56rem;font-weight:700;padding:.3rem .1rem}
+.story-stage[data-step="3"] .s-tent-bill .s-tent-btns{display:flex}
+.story-stage[data-step="3"] .s-tent-bill .s-tent-btns .bill{background:#D9AC5C;border-color:#D9AC5C;color:#1B1408}
+.story-stage[data-step="3"] .s-tent-bill .promo-face{display:none}
+.s-alert{background:#0B0E0D;border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:1rem;min-height:11rem}
+.s-alert .s-head{font-weight:800;font-size:.9rem;display:flex;justify-content:space-between;color:#EDE9DE}
+.s-alert .s-head .live{color:#D9AC5C;font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.12em;font-weight:500}
+.s-alert-row{display:flex;gap:.6rem;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(217,172,92,.55);border-radius:6px;padding:.6rem .7rem;margin-top:.7rem;opacity:0;transform:translateY(8px);transition:all .45s ease}
+.story-stage[data-step="4"] .s-alert-row,.story-stage[data-step="5"] .s-alert-row{opacity:1;transform:none}
+.s-alert-row .t{font-family:"IBM Plex Mono",monospace;color:#D9AC5C;font-size:.72rem;white-space:nowrap}
+.s-alert-row .r{flex:1;font-weight:600;font-size:.86rem;color:#EDE9DE}
+.s-alert-idle{color:#8A948E;font-size:.84rem;margin-top:.8rem;transition:opacity .3s}
+.story-stage[data-step="4"] .s-alert-idle,.story-stage[data-step="5"] .s-alert-idle{opacity:0}
+.story-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:2rem;border-top:1px solid rgba(255,255,255,.16)}
+@media (max-width:56rem){.story-steps{grid-template-columns:1fr;border-top:0}}
+.story-step{padding:1rem 1.1rem 0 0;text-align:left;background:none;border:0;color:#9A9484;font:inherit;cursor:pointer}
+.story-step + .story-step{border-left:1px solid rgba(255,255,255,.12);padding-left:1.1rem}
+@media (max-width:56rem){.story-step{border-top:1px solid rgba(255,255,255,.12);padding:.8rem 0}.story-step + .story-step{border-left:0;padding-left:0}}
+.story-step .n{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;display:block}
+.story-step .t{font-weight:700;font-size:.9rem;color:#CFC8B4;display:block;margin-top:.25rem;line-height:1.35}
+.story-step[aria-current="true"] .n{color:#D9AC5C}
+.story-step[aria-current="true"] .t{color:#FBF7EA}
+.story-bar{height:2px;background:rgba(255,255,255,.14);margin-top:1.4rem;position:relative;overflow:hidden}
+.story-bar i{position:absolute;inset:0;background:#D9AC5C;transform-origin:left;transform:scaleX(0)}
+.story-controls{display:flex;gap:.6rem;align-items:center;margin-top:1.1rem}
+.story-toggle{background:transparent;border:1px solid rgba(243,237,221,.4);color:#F3EDDD;border-radius:999px;min-height:2.4rem;padding:.35rem 1rem;font-weight:600;font-size:.84rem}
+.story-toggle:hover{border-color:#D9AC5C;color:#D9AC5C}
+.story-status{font-size:.82rem;color:#9A9484}
+
+/* Light sections */
+.light-sec{padding:4.5rem 0}
+.light-sec + .light-sec{border-top:1px solid var(--line)}
+.sec-head{max-width:46rem;margin-bottom:2.5rem}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+.sec-head.center .k-label{justify-content:center}
+.sec-head.center .k-label::before{display:none}
+.sec-head p{margin-top:.9rem;color:var(--ink-soft);font-size:1.02rem;line-height:1.65}
+.k-label{color:var(--accent)}
+.note-box{border:1px solid var(--line);background:var(--paper-raise);padding:1.1rem 1.25rem;font-size:.92rem;color:var(--ink-soft);line-height:1.6;border-radius:12px}
+.note-box strong{color:var(--ink)}
+.fineprint{font-size:.85rem;color:var(--ink-faint);margin-top:1.25rem;max-width:68ch;line-height:1.6}
+
+/* Network band */
+.net-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);margin-top:2.5rem}
+@media (max-width:52rem){.net-stats{grid-template-columns:1fr 1fr}}
+.net-stat{padding:1.5rem 1.25rem 1.6rem 0}
+.net-stat + .net-stat{border-left:1px solid var(--line);padding-left:1.25rem}
+@media (max-width:52rem){.net-stat + .net-stat{border-left:0;padding-left:0}.net-stat{border-top:1px solid var(--line)}.net-stat:nth-child(-n+2){border-top:0}}
+.net-stat .num{font-size:2.4rem;font-weight:800;letter-spacing:-0.03em;line-height:1;display:block}
+.net-stat .num em{font-style:normal;color:var(--accent)}
+.net-stat .lab{font-size:.88rem;color:var(--ink-soft);display:block;margin-top:.4rem;line-height:1.5}
+.net-stat .tag{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.12rem .5rem;margin-top:.55rem}
+.net-phases{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem}
+@media (max-width:52rem){.net-phases{grid-template-columns:1fr}}
+.net-phase{border-top:2px solid var(--ink);padding-top:1rem}
+.net-phase .ph{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.net-phase h3{font-size:1.05rem;margin-top:.4rem;letter-spacing:-0.01em}
+.net-phase p{color:var(--ink-soft);font-size:.93rem;margin-top:.4rem;line-height:1.6}
+
+/* Bundles — black, Plugin-style cards */
+.bundle-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem}
+@media (max-width:56rem){.bundle-grid{grid-template-columns:1fr}}
+.bundle-card{background:var(--black-raise);border:1px solid var(--black-line);border-radius:22px;padding:1.4rem}
+.bundle-visual{background:#fff;border-radius:14px;padding:1.6rem 1.2rem 1.3rem;min-height:15rem;display:flex;align-items:flex-end;justify-content:center}
+.bundle-card h3{font-size:1.7rem;color:#fff;margin-top:1.3rem}
+.bundle-lines{margin-top:1rem}
+.bundle-lines .bl{display:flex;align-items:center;gap:.8rem;padding:.75rem 0;border-top:1px solid var(--black-line);color:#E8E6DF;font-size:.95rem}
+.bundle-lines .bl .qty{flex:0 0 auto;border:1.5px solid var(--accent-bright);color:var(--accent-bright);border-radius:999px;font-size:.72rem;font-weight:800;padding:.22rem .6rem}
+.bundle-lines .bl .was{margin-left:auto;color:#8A948E;text-decoration:line-through;font-size:.9rem}
+.bundle-lines .bl .free{margin-left:auto;background:var(--accent-bright);color:#1B1408;font-weight:800;font-size:.7rem;border-radius:999px;padding:.25rem .6rem;letter-spacing:.05em}
+.bundle-price-label{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-bright);margin-top:1.2rem}
+.bundle-price{font-size:2.9rem;font-weight:800;color:#fff;line-height:1.05;letter-spacing:-0.03em}
+.bundle-monthly{color:#CFC8B4;font-size:.95rem;margin-top:.2rem}
+.bundle-monthly strong{color:#fff}
+.bundle-actions{display:flex;gap:.6rem;align-items:center;margin-top:1.2rem;flex-wrap:wrap}
+.qty-ctl{display:inline-flex;align-items:center;gap:.9rem;border:1px solid var(--black-line);border-radius:999px;padding:.45rem .9rem;color:#fff}
+.qty-ctl button{background:none;border:0;color:#fff;font-size:1.1rem;line-height:1;padding:.2rem}
+.qty-ctl output{font-weight:800;min-width:1ch;text-align:center}
+.bundle-foot{font-size:.82rem;color:#8A948E;margin-top:.9rem}
+
+/* Why VenuTent */
+.why-grid{display:grid;grid-template-columns:20rem 1fr;gap:3rem;align-items:start;margin-top:2.5rem}
+@media (max-width:56rem){.why-grid{grid-template-columns:1fr}}
+.why-list{list-style:none;margin:0;padding:0}
+.why-list li{border-top:1px solid var(--line)}
+.why-list li:last-child{border-bottom:1px solid var(--line)}
+.why-btn{width:100%;display:flex;gap:.9rem;align-items:baseline;background:none;border:0;text-align:left;padding:.95rem .2rem;color:var(--ink-faint);font-weight:700;font-size:1.12rem;letter-spacing:-0.01em}
+.why-btn .n{font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:500;color:var(--ink-faint)}
+.why-btn[aria-pressed="true"]{color:var(--ink)}
+.why-btn[aria-pressed="true"] .n{color:var(--accent)}
+.why-btn[aria-pressed="true"]::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--accent-bright);align-self:center;flex:0 0 auto}
+.why-stage{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center}
+@media (max-width:40rem){.why-stage{grid-template-columns:1fr;justify-items:center}}
+.why-device{width:11rem}
+.why-device .mini-tent{width:100%}
+.why-card{background:var(--black);color:#EDE9DE;border-radius:var(--radius);padding:1.6rem;min-height:13rem}
+.why-card .wc-n{font-family:"IBM Plex Mono",monospace;color:var(--accent-bright);font-size:.72rem;letter-spacing:.14em}
+.why-card h3{color:#fff;font-size:1.35rem;margin-top:.6rem}
+.why-card p{color:#B9BEB6;font-size:.95rem;margin-top:.55rem;line-height:1.65}
+
+/* Product lineup — black */
+.lineup-pills{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+.lineup-pills span{border:1px solid var(--black-line);border-radius:999px;padding:.5rem 1rem;font-size:.86rem;font-weight:600;color:#E8E6DF}
+.lineup-pills span.hot{background:var(--accent-bright);border-color:var(--accent-bright);color:#1B1408}
+.lineup-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.2rem}
+@media (max-width:56rem){.lineup-grid{grid-template-columns:1fr}}
+.lineup-card{background:var(--black-raise);border:1px solid var(--black-line);border-radius:22px;padding:1.4rem}
+.lineup-card .lc-tag{display:inline-block;background:var(--accent-bright);color:#1B1408;font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:.3rem .7rem}
+.lineup-card .lc-tag.ghost{background:transparent;border:1px solid var(--black-line);color:#E8E6DF}
+.lineup-card .lc-visual{height:12.5rem;display:flex;align-items:flex-end;justify-content:center;padding:1rem 0 .4rem}
+.lineup-card .lc-num{font-family:"IBM Plex Mono",monospace;color:var(--accent-bright);font-size:.72rem;letter-spacing:.12em}
+.lineup-card .lc-cat{font-family:"IBM Plex Mono",monospace;color:#8A948E;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;margin-left:.5rem}
+.lineup-card h3{color:#fff;font-size:1.45rem;margin-top:.45rem}
+.lineup-card .lc-desc{color:#A79E8A;font-size:.9rem;margin-top:.4rem;line-height:1.55;min-height:2.8em}
+.lc-price{border-top:1px solid var(--black-line);margin-top:1rem;padding-top:1rem;color:#fff}
+.lc-price .big{font-size:2rem;font-weight:800;letter-spacing:-0.02em}
+.lc-price .was{color:#8A948E;text-decoration:line-through;margin-right:.4rem}
+.lc-price .per{color:#A79E8A;font-size:.86rem;display:block;margin-top:.15rem}
+.lc-price .alt{font-size:.92rem;color:#E8E6DF;margin-top:.3rem}
+.lc-price .alt .was{font-size:.86rem}
+.lc-actions{display:flex;gap:.55rem;margin-top:1.1rem;flex-wrap:wrap}
+
+/* Interactive push demo + service (kept from VenuTent) */
+.demo-grid{display:grid;grid-template-columns:19rem 1fr;gap:2.5rem;align-items:start}
+@media (max-width:56rem){.demo-grid{grid-template-columns:1fr}}
+.phone{background:var(--device);border-radius:22px;padding:.65rem;max-width:19rem;margin:0 auto;width:100%}
+.phone-screen{background:var(--paper-raise);border-radius:16px;padding:1rem .9rem 1.1rem;color:var(--ink)}
+.phone-screen .app-name{font-weight:800;letter-spacing:.04em;font-size:.85rem;display:flex;align-items:center;gap:.45rem}
+.phone-screen .app-sub{font-size:.78rem;color:var(--ink-faint);margin-bottom:.85rem}
+.tpl-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.tpl{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:.55rem .6rem;text-align:left;min-height:3.4rem;display:flex;flex-direction:column;justify-content:center;gap:.1rem;color:var(--ink)}
+.tpl .t{font-weight:700;font-size:.85rem;line-height:1.25}
+.tpl .s{font-size:.7rem;color:var(--ink-faint);line-height:1.3}
+.tpl[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.target-row{display:flex;gap:.45rem;margin-top:.75rem}
+.target{flex:1;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper-raise);font-weight:600;font-size:.8rem;min-height:2.5rem;padding:.3rem .4rem;color:var(--ink)}
+.target[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.push-btn{width:100%;margin-top:.75rem;background:var(--ink);color:var(--paper);border:1px solid var(--ink);border-radius:999px;font-weight:700;font-size:.95rem;min-height:2.9rem}
+.push-btn:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.push-status{font-size:.78rem;color:var(--ink-faint);text-align:left;margin-top:.55rem;min-height:1.2em;line-height:1.45}
+.stage{display:grid;gap:1.5rem;min-width:0}
+.tv{background:var(--device);border-radius:10px;padding:.55rem .55rem 0}
+.tv-screen{position:relative;border-radius:5px;aspect-ratio:16/8.2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1rem;transition:background .25s ease,opacity .25s ease;overflow:hidden}
+.tv-screen .scr-kicker{font-family:"IBM Plex Mono",monospace;font-size:clamp(.6rem,1.6vw,.75rem);letter-spacing:.2em;text-transform:uppercase}
+.tv-screen .scr-head{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(1.5rem,4.5vw,2.5rem);line-height:1.08;margin-top:.3rem}
+.tv-screen .scr-sub{font-size:clamp(.8rem,2vw,.98rem);margin-top:.35rem;opacity:.92}
+.tv .tent-base{padding:.45rem .2rem .55rem}
+.tv-label,.tent-label{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;color:var(--ink-faint);text-transform:uppercase;margin-top:.55rem}
+.tents{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+@media (max-width:30rem){.tents{grid-template-columns:1fr 1fr}.tents .tentwrap:last-child{display:none}}
+.tent{background:var(--device);border-radius:8px;padding:.4rem .4rem 0}
+.tent-screen{position:relative;border-radius:4px;aspect-ratio:4/4.4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:.6rem .4rem;transition:background .25s ease,opacity .25s ease;overflow:hidden}
+.tent-screen .scr-kicker{font-family:"IBM Plex Mono",monospace;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase}
+.tent-screen .scr-head{font-family:"Newsreader",serif;font-weight:500;font-size:clamp(.95rem,2.6vw,1.2rem);line-height:1.12;margin-top:.25rem}
+.tent-screen .scr-sub{font-size:.66rem;margin-top:.25rem;opacity:.92;line-height:1.35}
+.tent-screen .charge{margin-top:.5rem;font-size:.58rem;font-family:"IBM Plex Mono",monospace;opacity:.7}
+.tent .tent-base{padding:.35rem .2rem .45rem;font-size:.55rem}
+.screen-dim{opacity:.25}
+.demo-note{color:var(--ink-soft);font-size:.95rem;margin-top:1.75rem;max-width:62ch;line-height:1.65}
+
+/* Service */
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+@media (max-width:52rem){.svc-grid{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);background:var(--paper-raise);padding:1.25rem;border-radius:14px}
+.panel-dark{background:var(--device);color:#EDE9DE;border-color:var(--device-line)}
+.guest-screen .g-head{font-weight:800;font-size:.98rem;display:flex;align-items:center;gap:.5rem}
+.guest-screen .g-sub{font-size:.82rem;color:var(--ink-faint);margin-bottom:.85rem;line-height:1.5}
+.req-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+.req-btn{border:1px solid var(--line-strong);background:var(--paper);color:var(--ink);border-radius:10px;font-weight:700;font-size:.9rem;min-height:3.1rem;padding:.5rem}
+.req-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.guest-status{font-size:.8rem;color:var(--ink-faint);margin-top:.7rem;min-height:1.2em;line-height:1.45}
+.staff-screen .s-head{font-weight:800;font-size:.98rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;color:#EDE9DE}
+.staff-screen .s-head .live{color:#C99A4A;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.12em;font-weight:500}
+.alert-row{display:flex;align-items:center;gap:.75rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.6rem .75rem;margin-top:.55rem}
+.alert-row .a-table{font-family:"IBM Plex Mono",monospace;font-weight:500;color:#C99A4A;font-size:.78rem;white-space:nowrap}
+.alert-row .a-req{flex:1;color:#EDE9DE;font-weight:600;font-size:.9rem}
+.alert-row .a-time{color:#9AA39D;font-size:.72rem;white-space:nowrap}
+.alert-row .a-done{background:transparent;border:1px solid #43504A;color:#D8DCD4;border-radius:999px;min-height:2.3rem;padding:.2rem .65rem;font-weight:600;font-size:.78rem}
+.staff-empty{color:#9AA39D;font-size:.88rem;margin-top:.8rem}
+.mock-label{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-top:.6rem}
+.svc-points{list-style:none;margin:2.5rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+@media (max-width:52rem){.svc-points{grid-template-columns:1fr;gap:0}}
+.svc-points li{border-top:2px solid var(--ink);padding-top:1rem;color:var(--ink-soft);font-size:.94rem;line-height:1.6}
+@media (max-width:52rem){.svc-points li{padding:1rem 0}}
+.svc-points li strong{color:var(--ink);display:block;margin-bottom:.3rem;font-size:1rem}
+
+/* Brand */
+.brand-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:3.5rem;align-items:start}
+@media (max-width:52rem){.brand-grid{grid-template-columns:1fr;gap:2rem}}
+.brand-hero{border:1px solid var(--line);background:var(--paper-raise);padding:2.25rem;border-radius:var(--radius)}
+.brand-hero .tagline{font-family:"Newsreader",serif;font-style:italic;font-size:1.15rem;color:var(--ink-soft);margin-top:1rem}
+.brand-hero .constr{font-size:.9rem;color:var(--ink-soft);line-height:1.65;margin-top:1.25rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.swatch-row{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.swatch{padding:1rem 1.1rem;background:var(--paper-raise)}.swatch + .swatch{border-left:1px solid var(--line)}
+.swatch i{display:block;height:2.2rem;border:1px solid var(--line);margin-bottom:.6rem;border-radius:6px}
+.swatch b{font-size:.85rem;display:block}.swatch span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--ink-faint)}
+.type-spec{border-top:1px solid var(--line);margin-top:1.5rem;padding-top:1.25rem}
+.type-spec .t1{font-family:"Newsreader",serif;font-size:1.6rem;line-height:1.15}
+.type-spec .t2{font-size:.92rem;color:var(--ink-soft);margin-top:.4rem;line-height:1.6}
+.mini-logos{display:flex;gap:1.5rem;align-items:flex-end;margin-top:1.5rem;flex-wrap:wrap}
+.mini-logos figure{margin:0}.mini-logos figcaption{font-family:"IBM Plex Mono",monospace;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-top:.4rem}
+
+/* Problem rows */
+.problem-rows{border-top:1px solid var(--line)}
+.problem-row{display:grid;grid-template-columns:9rem 14rem 1fr;gap:2rem;padding:1.6rem 0;border-bottom:1px solid var(--line);align-items:start}
+@media (max-width:52rem){.problem-row{grid-template-columns:1fr;gap:.5rem;padding:1.4rem 0}}
+.problem-row .stat{font-family:"Newsreader",serif;font-size:2.1rem;line-height:1;color:var(--accent)}
+.problem-row h3{font-size:1.05rem;padding-top:.3rem;letter-spacing:-0.01em}
+.problem-row p{color:var(--ink-soft);font-size:.97rem;line-height:1.65}
+.problem-row .src{font-size:.78rem;color:var(--ink-faint);display:block;margin-top:.55rem}
+
+/* Table */
+.table-wrap{border:1px solid var(--line);background:var(--paper-raise);overflow:hidden;border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+caption{text-align:left;padding:1rem 1.25rem .4rem;font-weight:700;font-size:.95rem}
+th,td{text-align:left;padding:.8rem 1.25rem;vertical-align:top;line-height:1.5}
+thead th{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);border-bottom:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-weight:500}
+tbody tr + tr td{border-top:1px solid var(--line)}
+tbody td:first-child{font-weight:700;white-space:nowrap}
+tr.venu-row td{background:var(--accent-soft)}
+.yes{color:var(--good);font-weight:700}
+.no{color:var(--ink-faint)}
+@media (max-width:44rem){
+  .table-wrap{border:0;background:transparent;overflow:visible}
+  table,tbody,tr,td{display:block;width:100%}
+  thead,caption{display:none}
+  tbody tr{background:var(--paper-raise);border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;padding:.6rem 0}
+  tbody tr + tr td{border-top:0}
+  td{padding:.3rem 1.1rem}
+  td::before{content:attr(data-l);display:block;font-family:"IBM Plex Mono",monospace;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint)}
+  tbody td:first-child{white-space:normal}
+}
+
+/* Pricing + calculator */
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:var(--paper-raise);border-radius:14px;overflow:hidden}
+@media (max-width:52rem){.price-grid{grid-template-columns:1fr}}
+.price-col{padding:1.75rem}
+.price-col + .price-col{border-left:1px solid var(--line)}
+@media (max-width:52rem){.price-col + .price-col{border-left:0;border-top:1px solid var(--line)}}
+.price-col h3{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--ink-faint)}
+.price-col .amount{font-family:"Newsreader",serif;font-size:2.2rem;line-height:1;margin:.7rem 0 .3rem}
+.price-col .amount span{font-size:1rem;font-family:"Manrope",sans-serif;color:var(--ink-soft)}
+.price-col p{color:var(--ink-soft);font-size:.94rem;line-height:1.6}
+.price-col ul{margin:.9rem 0 0;padding:0;list-style:none}
+.price-col li{padding:.55rem 0;border-top:1px solid var(--line);color:var(--ink-soft);font-size:.93rem;line-height:1.55}
+.calc{margin-top:1.5rem;border:1px solid var(--line);background:var(--paper-raise);padding:1.75rem;border-radius:14px}
+.calc h3{font-family:"Newsreader",serif;font-weight:500;font-size:1.45rem;letter-spacing:0}
+.calc .sub{color:var(--ink-soft);font-size:.92rem;margin-top:.35rem;max-width:60ch;line-height:1.6}
+.calc-controls{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem}
+@media (max-width:40rem){.calc-controls{grid-template-columns:1fr}}
+.calc label{font-weight:700;font-size:.92rem;display:flex;justify-content:space-between;gap:1rem}
+.calc label output{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:500}
+.calc input[type="range"]{width:100%;margin-top:.4rem;accent-color:var(--accent);min-height:2.25rem}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);margin-top:1.5rem;border-radius:10px;overflow:hidden}
+@media (max-width:40rem){.calc-out{grid-template-columns:1fr}}
+.calc-out .cell{padding:1.1rem 1.25rem}
+.calc-out .cell + .cell{border-left:1px solid var(--line)}
+@media (max-width:40rem){.calc-out .cell + .cell{border-left:0;border-top:1px solid var(--line)}}
+.calc-out .v{font-family:"Newsreader",serif;font-size:1.7rem;line-height:1;display:block}
+.calc-out .k{font-size:.8rem;color:var(--ink-faint);display:block;margin-top:.35rem;line-height:1.45}
+.calc .assump{font-size:.8rem;color:var(--ink-faint);margin-top:1.1rem;line-height:1.6;max-width:70ch}
+
+/* Ads */
+.ads-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+@media (max-width:52rem){.ads-flow{grid-template-columns:1fr;gap:0}}
+.ads-step{border-top:2px solid var(--ink);padding-top:1rem}
+@media (max-width:52rem){.ads-step{padding:1.1rem 0}}
+.ads-step .step-n{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--accent);font-size:.78rem;letter-spacing:.12em}
+.ads-step h3{font-size:1.02rem;margin:.4rem 0;letter-spacing:-0.01em}
+.ads-step p{color:var(--ink-soft);font-size:.94rem;line-height:1.6}
+.rules-head{font-family:"Newsreader",serif;font-weight:500;font-size:1.4rem;margin:2.75rem 0 .5rem}
+.rules{grid-template-columns:1fr 1fr;display:grid;column-gap:3rem}
+@media (max-width:52rem){.rules{grid-template-columns:1fr}}
+.plain-list{list-style:none;margin:0;padding:0}
+.plain-list li{padding:1rem 0;border-top:1px solid var(--line);color:var(--ink-soft);font-size:.97rem;line-height:1.6}
+.plain-list li:first-child{border-top:0;padding-top:0}
+.plain-list li strong{color:var(--ink);display:block;font-size:1rem;margin-bottom:.2rem}
+
+/* Roadmap + risks */
+.road{border-top:1px solid var(--line)}
+.road-step{display:grid;grid-template-columns:11rem 16rem 1fr;gap:2rem;padding:1.75rem 0;border-bottom:1px solid var(--line);align-items:start}
+@media (max-width:52rem){.road-step{grid-template-columns:1fr;gap:.5rem}}
+.road-step .when{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding-top:.3rem}
+.road-step h3{font-size:1.05rem;letter-spacing:-0.01em}
+.road-step p,.road-step li{color:var(--ink-soft);font-size:.95rem;line-height:1.6}
+.road-step ul{margin:.5rem 0 0;padding-left:1.1rem}
+.road-step p + p{margin-top:.6rem}
+.risk-list{border-top:1px solid var(--line)}
+.risk{display:grid;grid-template-columns:16rem 1fr;gap:2rem;padding:1.25rem 0;border-bottom:1px solid var(--line)}
+@media (max-width:44rem){.risk{grid-template-columns:1fr;gap:.3rem}}
+.risk h3{font-size:1rem;letter-spacing:-0.01em}
+.risk p{color:var(--ink-soft);font-size:.95rem;line-height:1.65}
+
+/* Closing CTA + ask + footer */
+.cta-card{background:var(--black);color:#F3EDDD;border-radius:26px;padding:4rem 2rem;text-align:center}
+.cta-card .k-label{justify-content:center;color:var(--accent-bright)}
+.cta-card .k-label::before{display:none}
+.cta-card h2{font-size:clamp(2.2rem,5vw,3.6rem);color:#fff}
+.cta-card p{color:#B9BEB6;max-width:52ch;margin:1.1rem auto 0;line-height:1.65}
+.cta-card .demo-cta{justify-content:center}
+.ask{background:var(--black);color:var(--paper)}
+.ask .k-label{color:var(--accent-bright)}
+.ask h2{font-size:clamp(1.9rem,4vw,2.7rem);max-width:26ch;color:#fff;letter-spacing:-0.02em}
+.ask .lede{color:#C9CDC6;margin-top:1rem;max-width:60ch;font-size:1.02rem;line-height:1.65}
+.ask-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:2.5rem;border-top:1px solid #333A36}
+@media (max-width:52rem){.ask-grid{grid-template-columns:1fr}}
+.ask-col{padding:1.4rem 1.5rem 0 0}
+.ask-col + .ask-col{border-left:1px solid #333A36;padding-left:1.5rem}
+@media (max-width:52rem){.ask-col{padding:1.2rem 0 0}.ask-col + .ask-col{border-left:0;border-top:1px solid #333A36;padding-left:0}}
+.ask-col h3{font-size:.95rem;color:#E8D9B0;letter-spacing:0}
+.ask-col p{color:#B9BEB6;font-size:.93rem;margin-top:.45rem;line-height:1.6}
+footer{background:var(--paper);color:var(--ink-faint);padding:2.5rem 0;font-size:.85rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;line-height:1.6}
+footer strong{color:var(--ink)}
+footer .f-cols{display:flex;gap:3rem;flex-wrap:wrap}
+footer .f-cols b{display:block;font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:.5rem;font-weight:500}
+footer .f-cols a{color:var(--ink-soft);text-decoration:none;display:block;font-size:.88rem;margin-top:.3rem}
+</style>
+</head>
+<body>
+<div class="review-strip"><strong>Internal review version</strong> — not published · awaiting approval before any public release</div>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack">
+<span>The Launch Bundle — 3 Digital Table Tents + a VenuTent TV Stick for C$379</span>
+<span>Launching first in Niagara, Ontario</span>
+<span><a href="#bundles">See launch bundles</a></span>
+<span>Every table. Every screen. One app.</span>
+<span>Canada first — Africa next — then the world</span>
+</div></div>
+
+<nav class="nav"><div class="wrap nav-in">
+<a class="logo-lockup" href="#top" aria-label="VenuTent home"><svg class="logo-mark" width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="3.5"/><path d="M7 41 H41" stroke="currentColor" stroke-width="2" opacity=".35"/></svg><span class="logo-type">Venu<span>Tent</span></span></a>
+<div class="nav-links">
+<a href="#how">How it works</a><a href="#network">Launch</a><a href="#bundles">Bundles</a><a href="#products">Products</a><a href="#expansion">Expansion</a>
+</div>
+<div class="nav-cta">
+<a class="btn btn-outline btn-sm" href="#pilot">Join the pilot</a>
+<a class="btn btn-sm" href="#how">Get a free demo</a>
+</div>
+</div></nav>
+
+<header class="hero" id="top">
+<svg class="hero-waves" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 1200 600" aria-hidden="true"><g fill="none" stroke="#C99A4A" stroke-width="26" opacity=".16"><path d="M820 -40 C 980 120, 760 260, 920 420 C 1030 530, 980 640, 1080 720"/><path d="M960 -40 C 1120 120, 900 260, 1060 420 C 1170 530, 1120 640, 1220 720"/><path d="M680 -40 C 840 120, 620 260, 780 420 C 890 530, 840 640, 940 720"/></g></svg>
+<div class="wrap">
+<div class="hero-grid">
+<div class="hero-intro">
+<p class="hero-eyebrow rise rise-1"><b>#1 Focus: In-Venue Displays</b> <i>—</i> Launching first in Niagara, Ontario</p>
+<h1 class="rise rise-2">Your promotions, live on <em>every screen</em> in the room.</h1>
+<p class="lede rise rise-3">Digital table tents and TV signage for bars and restaurants — <strong>controlled from one phone app.</strong> Change the special once, and the TV and every table update together.</p>
+<div class="hero-pill rise rise-3"><span>See VenuTent running in your venue…</span><a class="btn btn-sm" href="#how">Watch the demo →</a></div>
+<p class="hero-note rise rise-3"><strong>Launch market: Canada — starting in Niagara.</strong> Concept stage; prices are proposed launch pricing in CAD. Africa and worldwide expansion are later phases, not launch markets.</p>
+</div>
+</div>
+
+<!-- Hero stage: all four device groupings, front and centre -->
+<div class="hero-stage-grid rise rise-2" aria-label="All VenuTent devices: single-sided tent, dual-sided tent, TV stick with phone app and TV, and the full suite — every screen showing the VenuTent logo">
+
+<article class="hero-group" aria-label="Single-sided VenuTent table tent">
+<div class="hero-group-visual">
+<div class="hero-tent">
+<div class="ht-screen">
+<span class="k">Weekdays · 4–6 PM</span>
+<span class="h">Happy Hour</span>
+<span class="s">$6 house pours · half-price apps</span>
+<span class="venu-badge"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="square"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span>
+</div>
+<div class="tent-base"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4" stroke-linecap="square"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent <small>VENUTENT.CA</small></div>
+</div>
+</div>
+<h3>Single-Sided Tent</h3>
+<p>One bright screen for tables, bar tops and host stands.</p>
+</article>
+
+<article class="hero-group" aria-label="Dual-sided VenuTent table tent">
+<div class="hero-group-visual"><div class="suite-visual">
+<div class="mini-tent dual"><div class="mt-screen" style="background:#2C4A3A;color:#E4EFE0"><span class="k">Tonight</span><span class="h">Chef's Special</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+<div class="mini-tent dual" style="transform:perspective(300px) rotateY(16deg)"><div class="mt-screen" style="background:#101820;color:#F3EDDD"><div class="venu-idle"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#F3EDDD" stroke-width="3.5" stroke-linecap="square"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="3.5"/></svg><span class="vt-word" style="font-size:.68rem">VenuTent</span><span class="vt-sub" style="font-size:.42rem">Every table</span></div></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+</div></div>
+<h3>Dual-Sided Tent</h3>
+<p>Two screens back to back — seen from every seat.</p>
+</article>
+
+<article class="hero-group" aria-label="VenuTent TV stick with phone app in front of a TV">
+<div class="hero-group-visual"><div class="hero-tv-wrap">
+<div class="mini-tv"><div class="mtv-frame"><div class="mtv-screen"><div class="venu-idle"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#F3EDDD" stroke-width="3.5" stroke-linecap="square"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="3.5"/></svg><span class="vt-word" style="font-size:.95rem">VenuTent</span><span class="vt-sub">Every table · Every screen</span></div></div></div><div class="mtv-stand"></div></div>
+<div class="mini-stick"><svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg><span>VENUTENT</span></div>
+<div class="mini-phone"><div class="mp-in"><div class="a"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#1B1F1D" stroke-width="4"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="4"/></svg>VENUTENT</div><div class="row on"></div><div class="row"></div><div class="row"></div><div class="push">Push to screens</div></div></div>
+</div></div>
+<h3>TV Stick + Phone App</h3>
+<p>Phone in front of the TV — push once, the big screen updates.</p>
+</article>
+
+<article class="hero-group" aria-label="The full VenuTent suite: tents, TV and app together">
+<div class="hero-group-visual"><div class="hero-suite">
+<div class="mini-tent"><div class="mt-screen" style="background:#6B4A1A;color:#F7EBCB"><span class="k">4–6 PM</span><span class="h">Happy Hour</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:.45rem">
+<div class="mini-tv"><div class="mtv-frame"><div class="mtv-screen"><div class="venu-idle"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#F3EDDD" stroke-width="3.5" stroke-linecap="square"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="3.5"/></svg><span class="vt-word" style="font-size:.78rem">VenuTent</span></div></div></div><div class="mtv-stand"></div></div>
+<div class="mini-phone" style="width:3.6rem"><div class="mp-in"><div class="a"><svg width="10" height="10" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#1B1F1D" stroke-width="4"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="4"/></svg>VENUTENT</div><div class="push">Push</div></div></div>
+</div>
+<div class="mini-tent"><div class="mt-screen" style="background:#22483A;color:#EAF3E4"><span class="k">Tonight</span><span class="h">Special</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+</div></div>
+<h3>The Full Suite</h3>
+<p>Tents + TV + app together — every screen, one push.</p>
+</article>
+
+</div>
+<div class="hero-cap">
+<h3>Digital Table Tents</h3>
+<p>Sleek, standing displays for bar tops, host stands and tables — battery powered, phone charging, and branded VenuTent on the base and on every screen.</p>
+</div>
+
+<div class="trio">
+<article class="trio-card">
+<div class="tc-visual"><div class="suite-visual">
+<div class="mini-tent dual"><div class="mt-screen" style="background:#2C4A3A;color:#E4EFE0"><span class="k">Tonight</span><span class="h">Chef's Special</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+<div class="mini-tent dual" style="transform:perspective(300px) rotateY(16deg)"><div class="mt-screen" style="background:#2C4A3A;color:#E4EFE0"><span class="k">Tonight</span><span class="h">Chef's Special</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+</div></div>
+<h3>Dual-Sided Table Tents</h3>
+<p>Two screens, double the visibility — every seat at the table sees your promotions, whichever side they sit on.</p>
+<a href="#products">See dual-sided tents →</a>
+</article>
+<article class="trio-card">
+<div class="tc-visual"><div class="suite-visual">
+<div class="mini-phone"><div class="mp-in"><div class="a"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#1B1F1D" stroke-width="4"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="4"/></svg>VENUTENT</div><div class="row on"></div><div class="row"></div><div class="row"></div><div class="push">Push to screens</div></div></div>
+<div class="mini-tv"><div class="mtv-frame"><div class="mtv-screen"><div class="venu-idle"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#F3EDDD" stroke-width="3.5" stroke-linecap="square"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="3.5"/></svg><span class="vt-word" style="font-size:.95rem">VenuTent</span><span class="vt-sub">Every table · Every screen</span></div></div></div><div class="mtv-stand"></div></div>
+<div class="mini-stick"><svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg><span>VENUTENT</span></div>
+</div></div>
+<h3>VenuTent TV Stick</h3>
+<p>Turn any TV into digital signage, controlled from your phone. Plug into HDMI, pair once, and the big screen runs the same promos as the tables.</p>
+<a href="#products">See the TV Stick →</a>
+</article>
+<article class="trio-card">
+<div class="tc-visual"><div class="suite-visual">
+<div class="mini-tent"><div class="mt-screen" style="background:#6B4A1A;color:#F7EBCB"><span class="k">4–6 PM</span><span class="h">Happy Hour</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+<div class="mini-tent"><div class="mt-screen" style="background:#2E3A4A;color:#E2E8F0"><span class="k">Friday</span><span class="h">Live Music</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+<div class="mini-tent"><div class="mt-screen" style="background:#22483A;color:#EAF3E4"><span class="k">Tonight</span><span class="h">Special</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+</div></div>
+<h3>The Full Suite</h3>
+<p>Complete your venue with a mix of standing displays and a TV stick — one app, one push, every screen in the room saying the same thing.</p>
+<a href="#bundles">See the Launch Bundle →</a>
+</article>
+</div>
+</div>
+</header>
+
+<section class="black-sec" id="how"><div class="wrap">
+<span class="k-label">Virtual demo</span>
+<h2>Four Easy Steps</h2>
+<div class="demo-grid2">
+<div class="demo-photo">
+<div class="mini-tv" style="width:100%;max-width:26rem;margin:0 auto"><div class="mtv-frame"><div class="mtv-screen" style="aspect-ratio:16/10"><div class="venu-idle"><svg width="52" height="52" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#F3EDDD" stroke-width="3.5" stroke-linecap="square"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="3.5"/></svg><span class="vt-word" style="font-size:1.5rem">VenuTent</span><span class="vt-sub">Scan to activate · Setup in minutes</span></div></div></div><div class="mtv-stand"></div></div>
+<p class="dp-note">Every VenuTent screen wakes up on the VenuTent logo — the TV above, the tents on the tables, the stick in the HDMI port. Pairing starts from that screen: scan, and the device joins your venue.</p>
+</div>
+<div>
+<ol class="steps-list">
+<li><span class="n">1</span><span><span class="t">Turn on the device</span><span class="d">Unbox, set the tents on the tables, plug the stick into any HDMI port.</span></span></li>
+<li><span class="n">2</span><span><span class="t">Connect to WiFi</span><span class="d">Join your venue's network once — every device remembers it.</span></span></li>
+<li><span class="n">3</span><span><span class="t">Open the VenuTent app</span><span class="d">Your venue, your screens and your templates, all in one place on your phone.</span></span></li>
+<li><span class="n">4</span><span><span class="t">Scan the QR code on screen</span><span class="d">Pair each screen in seconds. Your first promotion is live before the ice melts.</span></span></li>
+</ol>
+<div class="demo-cta">
+<a class="btn btn-brass" href="#story">Watch it in use</a>
+<a class="btn btn-light" href="#pilot">Join the pilot</a>
+</div>
+</div>
+</div>
+
+<div class="story" id="story">
+<h3>One evening, start to finish — the animated walkthrough</h3>
+<p class="story-sub">No video file, no stock footage: this loop is the product itself. The owner pushes a special, every screen changes together, a guest asks for the bill from the table, staff see it instantly — and in a quiet moment, one spare slot earns ad revenue. Pause it any time.</p>
+<div class="story-stage" id="storyStage" data-step="1">
+<div>
+<span class="story-cap">1 · The owner's phone</span>
+<div class="s-phone"><div class="s-phone-in">
+<div class="a"><svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#1B1F1D" stroke-width="4"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="4"/></svg>VENUTENT</div><div class="b">The Copper Kettle · 4 screens online</div>
+<div class="s-chip">Happy Hour<small>4–6 pm · $6 pours</small></div>
+<div class="s-chip s-chip-special">Chef's Special<small>Tonight · pan-seared pickerel · $24</small></div>
+<div class="s-chip">Event Night<small>Friday · live music</small></div>
+<div class="s-push" id="storyPush">Push to screens</div>
+</div></div>
+</div>
+<div>
+<span class="story-cap">2 · The room — TV &amp; tables</span>
+<div class="s-tv"><div class="s-tv-in" id="storyTv"><span class="k" data-sf="kicker">Weekdays · 4–6 PM</span><span class="h" data-sf="head">Happy Hour</span><span class="s" data-sf="sub">$6 house pours · half-price apps</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div></div>
+<div class="s-tents">
+<div class="s-tent"><div class="s-tent-in" data-story-tent><span class="promo-face"><span class="k" data-sf="kicker">Weekdays · 4–6 PM</span><span class="h" data-sf="head" style="display:block">Happy Hour</span><span class="s" data-sf="sub" style="display:block">$6 pours · half-price apps</span></span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+<div class="s-tent"><div class="s-tent-in s-tent-bill" data-story-tent><span class="promo-face"><span class="k" data-sf="kicker">Weekdays · 4–6 PM</span><span class="h" data-sf="head" style="display:block">Happy Hour</span><span class="s" data-sf="sub" style="display:block">$6 pours · half-price apps</span></span><span class="s-tent-btns"><span>Server</span><span class="bill">Bill, please</span><span>Water</span></span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+</div>
+</div>
+<div class="story-col-staff">
+<span class="story-cap">3 · The staff view</span>
+<div class="s-alert">
+<div class="s-head"><span>Staff alerts</span><span class="live">● LIVE</span></div>
+<p class="s-alert-idle">No open requests. The room is running the owner's promos.</p>
+<div class="s-alert-row"><span class="t">TABLE 7</span><span class="r">The bill, please</span><span class="t">just now</span></div>
+</div>
+</div>
+</div>
+<div class="story-steps" role="tablist" aria-label="Story steps">
+<button class="story-step" type="button" data-goto="1" aria-current="true"><span class="n">STEP 1</span><span class="t">Owner taps a new special in the app</span></button>
+<button class="story-step" type="button" data-goto="2" aria-current="false"><span class="n">STEP 2</span><span class="t">TV and every table update together</span></button>
+<button class="story-step" type="button" data-goto="3" aria-current="false"><span class="n">STEP 3</span><span class="t">A guest taps the tent for the bill</span></button>
+<button class="story-step" type="button" data-goto="4" aria-current="false"><span class="n">STEP 4</span><span class="t">Staff see it: Table 7, bill please</span></button>
+<button class="story-step" type="button" data-goto="5" aria-current="false"><span class="n">STEP 5</span><span class="t">A quiet moment — an ad fills one spare slot</span></button>
+</div>
+<div class="story-bar" aria-hidden="true"><i id="storyBarFill"></i></div>
+<div class="story-controls">
+<button class="story-toggle" type="button" id="storyToggle" aria-pressed="false">Pause the story</button>
+<span class="story-status" id="storyStatus" role="status">Playing — step 1 of 5.</span>
+</div>
+</div>
+</div></section>
+
+<section class="light-sec" id="network"><div class="wrap">
+<span class="k-label">Our network — the plan, stated honestly</span>
+<h2 style="font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.02;margin-top:.9rem">Launching first in Niagara.<br />Built to travel.</h2>
+<p style="margin-top:1rem;color:var(--ink-soft);max-width:60ch;line-height:1.65">VenuTent is a launch-stage company, and this page says so. There are no deployed venues to count yet — there is a first city, a pilot target, and a planned network that grows market by market. The numbers below are targets and kit facts, labelled as such.</p>
+<div class="net-stats">
+<div class="net-stat"><span class="num">1st</span><span class="lab">launch city — Niagara, Ontario, Canada. Installs done in person, support one phone call away.</span><span class="tag">Launch market</span></div>
+<div class="net-stat"><span class="num" data-count="5">5</span><span class="lab">paid pilot venues in the first Niagara cohort — one bar, one independent restaurant, one café, then waiting-room venues.</span><span class="tag">Pilot target</span></div>
+<div class="net-stat"><span class="num" data-count="20">20</span><span class="lab">Niagara venues to visit and interview before sample hardware is ordered — owners decide if this gets built.</span><span class="tag">Validation target</span></div>
+<div class="net-stat"><span class="num">4</span><span class="lab">screens in every starter kit — 1 TV stick + 3 table tents, all running the VenuTent app from day one.</span><span class="tag">Per venue kit</span></div>
+</div>
+<div class="net-phases">
+<div class="net-phase"><span class="ph">Phase 1 · Now</span><h3>Canada first</h3><p>Niagara and Ontario pilot, then Canada-wide in rings — Hamilton, Burlington, the GTA through local installers. This is the only launch market.</p></div>
+<div class="net-phase"><span class="ph">Phase 2 · Next</span><h3>Africa — Nigeria first</h3><p>Then Ghana, Kenya and South Africa, through local partners, local-currency and mobile-money billing, and locally certified hardware.</p></div>
+<div class="net-phase"><span class="ph">Phase 3 · Long term</span><h3>The rest of the world</h3><p>The US, UK, Caribbean and Middle East are possibilities, not promises — each market opens only when venue density, a service partner, payment readiness and certification are all in place.</p></div>
+</div>
+</div></section>
+
+<section class="black-sec" id="bundles"><div class="wrap">
+<span class="k-label">Launch bundles</span>
+<h2>Launch Bundles</h2>
+<p style="color:#CFC8B4;margin-top:.8rem;max-width:52ch;line-height:1.6">Stack as many as you like — a second bundle covers the patio or the second room. Every bundle is billed in CAD and installed in person in the Niagara launch area.</p>
+<div class="bundle-grid">
+<article class="bundle-card">
+<div class="bundle-visual"><div class="suite-visual">
+<div class="mini-phone"><div class="mp-in"><div class="a"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#1B1F1D" stroke-width="4"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="4"/></svg>VENUTENT</div><div class="row on"></div><div class="row"></div><div class="row"></div><div class="push">Push to screens</div></div></div>
+<div class="mini-tv"><div class="mtv-frame"><div class="mtv-screen"><div class="venu-idle"><svg width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#F3EDDD" stroke-width="3.5" stroke-linecap="square"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="3.5"/></svg><span class="vt-word" style="font-size:.85rem">VenuTent</span><span class="vt-sub">venutent.ca</span></div></div></div><div class="mtv-stand"></div></div>
+<div class="mini-tent"><div class="mt-screen" style="background:#22483A;color:#EAF3E4"><span class="k">Live</span><span class="h">Your promos</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+<div class="mini-tent"><div class="mt-screen" style="background:#22483A;color:#EAF3E4"><span class="k">Live</span><span class="h">Your promos</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+<div class="mini-tent"><div class="mt-screen" style="background:#22483A;color:#EAF3E4"><span class="k">Live</span><span class="h">Your promos</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+</div></div>
+<h3>The Launch Bundle</h3>
+<div class="bundle-lines">
+<div class="bl"><span class="qty">3×</span> Single-Sided Digital Table Tents</div>
+<div class="bl"><span class="qty">1×</span> VenuTent TV Stick</div>
+<div class="bl"><span class="qty">+</span> Charging dock, install &amp; first 10 templates done for you</div>
+</div>
+<p class="bundle-price-label">Bundle price · CAD</p>
+<p class="bundle-price">C$379</p>
+<p class="bundle-monthly">+ <strong>C$64/mo</strong> for all 4 devices · or C$0 upfront on a 12-month term</p>
+<div class="bundle-actions">
+<span class="qty-ctl"><button type="button" data-qty="-1" aria-label="One fewer bundle">−</button><output id="bundleQty">1</output><button type="button" data-qty="1" aria-label="One more bundle">+</button></span>
+<a class="btn btn-brass" href="#pilot">Reserve for the pilot</a>
+</div>
+<p class="bundle-foot" id="bundleFoot">1 bundle = 4 devices · C$379 + C$64/mo</p>
+</article>
+<article class="bundle-card">
+<div class="bundle-visual"><div class="suite-visual">
+<div class="mini-phone"><div class="mp-in"><div class="a"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#1B1F1D" stroke-width="4"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="4"/></svg>VENUTENT</div><div class="row on"></div><div class="row"></div><div class="row"></div><div class="push">Push to screens</div></div></div>
+<div class="mini-tv" style="width:15rem"><div class="mtv-frame"><div class="mtv-screen"><div class="venu-idle"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#F3EDDD" stroke-width="3.5" stroke-linecap="square"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="3.5"/></svg><span class="vt-word" style="font-size:1.05rem">VenuTent</span><span class="vt-sub">venutent.ca</span></div></div></div><div class="mtv-stand"></div></div>
+<div class="mini-stick" style="height:7.4rem"><svg width="13" height="13" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg><span>VENUTENT</span></div>
+</div></div>
+<h3>TV Stick Starter</h3>
+<div class="bundle-lines">
+<div class="bl"><span class="qty">1×</span> VenuTent TV Stick <span class="was">C$79</span><span class="free">LAUNCH PRICE</span></div>
+<div class="bl"><span class="qty">✓</span> Control your TV and table tents from your phone</div>
+<div class="bl"><span class="qty">✓</span> Included free inside every Launch Bundle</div>
+</div>
+<p class="bundle-price-label">Launch price · CAD</p>
+<p class="bundle-price">C$39</p>
+<p class="bundle-monthly">today, then <strong>C$16/mo</strong> per device · month-to-month, cancel anytime</p>
+<div class="bundle-actions">
+<a class="btn btn-brass" href="#pilot">Start with a TV Stick</a>
+</div>
+<p class="bundle-foot">1 stick · C$39 + C$16/mo · the easy first screen — add table tents any time.</p>
+</article>
+</div>
+</div></section>
+
+<section class="light-sec" id="why"><div class="wrap">
+<div class="sec-head center"><span class="k-label">Why VenuTent</span><h2>Built for promotions</h2><p>Every VenuTent device runs the same app, so updating your specials, events and menu items takes seconds from your phone. Tap a feature to see how it works.</p></div>
+<div class="why-grid">
+<ol class="why-list">
+<li><button class="why-btn" type="button" data-why="0" aria-pressed="true"><span class="n">01</span> Schedule promotions</button></li>
+<li><button class="why-btn" type="button" data-why="1" aria-pressed="false"><span class="n">02</span> Sells while you serve</button></li>
+<li><button class="why-btn" type="button" data-why="2" aria-pressed="false"><span class="n">03</span> Charges any phone</button></li>
+<li><button class="why-btn" type="button" data-why="3" aria-pressed="false"><span class="n">04</span> Runs open to close</button></li>
+<li><button class="why-btn" type="button" data-why="4" aria-pressed="false"><span class="n">05</span> Tap to request service</button></li>
+<li><button class="why-btn" type="button" data-why="5" aria-pressed="false"><span class="n">06</span> Ads in spare slots</button></li>
+<li><button class="why-btn" type="button" data-why="6" aria-pressed="false"><span class="n">07</span> Reviews &amp; menus</button></li>
+</ol>
+<div class="why-stage">
+<div class="why-device"><div class="mini-tent"><div class="mt-screen" id="whyScreen" style="background:#6B4A1A;color:#F7EBCB"><span class="k" id="whyKicker">Set it once</span><span class="h" id="whyHead">Happy Hour, on time</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent <small>VENUTENT.CA</small></div></div></div>
+<div class="why-card"><span class="wc-n" id="whyNum">01 / 07</span><h3 id="whyTitle">Schedule promotions</h3><p id="whyText">Set the week's promos once and every screen follows the clock — lunch special at noon, happy hour at four, event night on Friday. No reprinting, no reminding staff, no stale tent cards.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="black-sec" id="products"><div class="wrap">
+<span class="k-label">The lineup</span>
+<h2>Our Products</h2>
+<p style="color:#CFC8B4;margin-top:.8rem;max-width:52ch;line-height:1.6">Proposed launch pricing in CAD. One-time price per device, plus C$16/mo per device — the bundle above works out cheaper per screen.</p>
+<div class="lineup-pills"><span class="hot">30-day pilot guarantee</span><span>Month-to-month, cancel anytime</span><span>Installed locally in Niagara</span><span>Billed in CAD</span></div>
+<div class="lineup-grid">
+<article class="lineup-card">
+<span class="lc-tag">Launch price</span>
+<div class="lc-visual"><div class="mini-tent" style="width:8.6rem"><div class="mt-screen" style="background:#22483A;color:#EAF3E4;aspect-ratio:4/4.6"><span class="k">4–6 PM</span><span class="h" style="font-size:1rem">Happy Hour</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div></div>
+<span class="lc-num">01</span><span class="lc-cat">Bar tops &amp; tables</span>
+<h3>Digital Table Tents</h3>
+<p class="lc-desc">Sleek, single-sided digital table tents for bar tops, host stands and tables. Battery powered, charges guest phones.</p>
+<div class="lc-price"><span class="was">C$189</span><span class="big">C$169</span><span class="per">per device + C$16/mo</span></div>
+<div class="lc-actions"><a class="btn btn-brass btn-sm" href="#pilot">Join the pilot</a><a class="btn btn-light btn-sm" href="#demo">See the demo</a></div>
+</article>
+<article class="lineup-card">
+<span class="lc-tag">Launch price</span>
+<div class="lc-visual"><div class="suite-visual">
+<div class="mini-tent dual" style="width:6.6rem"><div class="mt-screen" style="background:#2C4A3A;color:#E4EFE0;aspect-ratio:4/4.6"><span class="k">Tonight</span><span class="h">Special</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+<div class="mini-tent dual" style="width:6.6rem;transform:perspective(300px) rotateY(16deg)"><div class="mt-screen" style="background:#2C4A3A;color:#E4EFE0;aspect-ratio:4/4.6"><span class="k">Tonight</span><span class="h">Special</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div>
+</div></div>
+<span class="lc-num">02</span><span class="lc-cat">Two screens</span>
+<h3>Dual-Sided Table Tents</h3>
+<p class="lc-desc">Dual-sided digital table tents: two screens, so every seat at the table sees your promotions.</p>
+<div class="lc-price"><p class="alt"><span style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:#8A948E">SMALL</span> <span class="was">C$219</span> <span class="big" style="font-size:1.5rem">C$199</span></p><p class="alt"><span style="font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;color:#8A948E">LARGE</span> <span class="was">C$249</span> <span class="big" style="font-size:1.5rem">C$229</span></p><span class="per">per device + C$16/mo</span></div>
+<div class="lc-actions"><a class="btn btn-brass btn-sm" href="#pilot">Join the pilot</a><a class="btn btn-light btn-sm" href="#demo">See the demo</a></div>
+</article>
+<article class="lineup-card">
+<span class="lc-tag ghost">Free with Launch Bundle</span>
+<div class="lc-visual"><div class="suite-visual">
+<div class="mini-phone"><div class="mp-in"><div class="a"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#1B1F1D" stroke-width="4"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="4"/></svg>VENUTENT</div><div class="row on"></div><div class="row"></div><div class="row"></div><div class="push">Push</div></div></div>
+<div class="mini-tv"><div class="mtv-frame"><div class="mtv-screen"><div class="venu-idle"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#F3EDDD" stroke-width="3.5" stroke-linecap="square"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="3.5"/></svg><span class="vt-word" style="font-size:.8rem">VenuTent</span></div></div></div><div class="mtv-stand"></div></div>
+<div class="mini-stick"><svg width="12" height="12" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg><span>VENUTENT</span></div>
+</div></div>
+<span class="lc-num">03</span><span class="lc-cat">Digital signage</span>
+<h3>VenuTent TV Stick</h3>
+<p class="lc-desc">Turn any TV into digital signage. Control your TV and table tent promotions from your phone — one app for every screen.</p>
+<div class="lc-price"><span class="big">C$79</span> <span style="color:#A79E8A;font-size:.86rem">C$69 at 6–9 · C$59 at 10+</span><span class="per">per device + C$16/mo</span><p class="alt" style="color:var(--accent-bright)">Or get one free in the Launch Bundle →</p></div>
+<div class="lc-actions"><a class="btn btn-brass btn-sm" href="#pilot">Join the pilot</a><a class="btn btn-light btn-sm" href="#demo">See the demo</a></div>
+</article>
+</div>
+<p style="color:#8A948E;font-size:.84rem;margin-top:1.4rem;max-width:70ch;line-height:1.6">C$16/mo per device covers the app, cloud scheduling and a limited warranty — everything except physical breakage, with battery replacement handled locally. Prices in CAD, proposed launch pricing, subject to pilot confirmation.</p>
+</div></section>
+
+<section class="light-sec" id="demo"><div class="wrap">
+<div class="sec-head"><span class="k-label">Try it — the push demo</span><h2>Tap, push, every screen changes</h2><p>No laptop, no USB stick, no designer. The owner picks a ready-made template in the VenuTent app, chooses where it plays, and pushes. Try it — this mock runs exactly the way version 1 will work. Every screen carries the VenuTent mark in the corner, the way the real devices will.</p></div>
+<div class="demo-grid">
+<div class="phone" aria-label="Mock of the VenuTent phone app"><div class="phone-screen">
+<div class="app-name"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="4"/></svg>VENUTENT</div><div class="app-sub">The Copper Kettle · 4 screens online</div>
+<div class="tpl-grid" role="group" aria-label="Choose a promo template">
+<button class="tpl" type="button" data-tpl="happy" aria-pressed="true"><span class="t">Happy Hour</span><span class="s">4–6 pm · $6 pours</span></button>
+<button class="tpl" type="button" data-tpl="special" aria-pressed="false"><span class="t">Daily Special</span><span class="s">Tonight's kitchen feature</span></button>
+<button class="tpl" type="button" data-tpl="event" aria-pressed="false"><span class="t">Event Night</span><span class="s">Live music, trivia, the game</span></button>
+<button class="tpl" type="button" data-tpl="newitem" aria-pressed="false"><span class="t">New Item</span><span class="s">Just added to the menu</span></button>
+<button class="tpl" type="button" data-tpl="review" aria-pressed="false"><span class="t">Review QR</span><span class="s">Google review prompt</span></button>
+<button class="tpl" type="button" data-tpl="menu" aria-pressed="false"><span class="t">Full Menu</span><span class="s">Best on the big TV</span></button>
+</div>
+<div class="target-row" role="group" aria-label="Choose where it plays">
+<button class="target" type="button" data-target="both" aria-pressed="true">TV + tables</button>
+<button class="target" type="button" data-target="tv" aria-pressed="false">TV only</button>
+<button class="target" type="button" data-target="tents" aria-pressed="false">Tables only</button>
+</div>
+<button class="push-btn" type="button" id="pushBtn">Push to screens</button>
+<p class="push-status" id="pushStatus" role="status">Happy Hour is live on the TV and all 3 table tents.</p>
+</div></div>
+<div class="stage">
+<div><div class="tv"><div class="tv-screen" id="tvScreen"><span class="scr-kicker" data-f="kicker">Weekdays · 4–6 PM</span><span class="scr-head" data-f="head">Happy Hour</span><span class="scr-sub" data-f="sub">$6 house pours · half-price apps</span><span class="venu-badge"><svg width="10" height="10" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="12" height="12" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div><p class="tv-label">The TV — one stick, any HDMI screen</p></div>
+<div><div class="tents">
+<div class="tentwrap"><div class="tent"><div class="tent-screen" data-tent><span class="scr-kicker" data-f="kicker">Weekdays · 4–6 PM</span><span class="scr-head" data-f="head">Happy Hour</span><span class="scr-sub" data-f="sub">$6 house pours · half-price apps</span><span class="charge">Charges phones too</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div><p class="tent-label">Table 4</p></div>
+<div class="tentwrap"><div class="tent"><div class="tent-screen" data-tent><span class="scr-kicker" data-f="kicker">Weekdays · 4–6 PM</span><span class="scr-head" data-f="head">Happy Hour</span><span class="scr-sub" data-f="sub">$6 house pours · half-price apps</span><span class="charge">Charges phones too</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div><p class="tent-label">Table 7</p></div>
+<div class="tentwrap"><div class="tent"><div class="tent-screen" data-tent><span class="scr-kicker" data-f="kicker">Weekdays · 4–6 PM</span><span class="scr-head" data-f="head">Happy Hour</span><span class="scr-sub" data-f="sub">$6 house pours · half-price apps</span><span class="charge">Charges phones too</span><span class="venu-badge"><svg width="9" height="9" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#fff" stroke-width="5"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="5"/></svg>VenuTent</span></div><div class="tent-base"><svg width="11" height="11" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="#EDE9DE" stroke-width="4"/><path d="M17 29 H31" stroke="#D9AC5C" stroke-width="4"/></svg>VenuTent</div></div><p class="tent-label">Bar rail</p></div>
+</div><p class="tent-label">The tables — battery tents, docked and charged at close</p></div>
+</div>
+</div>
+<p class="demo-note">Version 1 is deliberately narrow: templates for happy hour, the daily special, event nights, new items, a Google review QR, and the full menu on the TV. Scheduling by time of day is built in — the lunch special hands over to happy hour on its own. No ordering, no payment on the tent: those add licensing and support problems a pilot does not need.</p>
+</div></section>
+
+<section class="light-sec" id="service"><div class="wrap">
+<div class="sec-head"><span class="k-label">Guest service</span><h2>Guests can ask for help without flagging anyone down</h2><p>On the touchscreen tier, the tent is not just a screen — it is a quiet way to ask. A guest taps one big button, and the request lands on the staff alert view with the table number attached. No app to download, no account, no waving at a busy room. Try it:</p></div>
+<div class="svc-grid">
+<div><div class="panel guest-screen" aria-label="Mock of the guest side of a VenuTent touchscreen tent">
+<div class="g-head"><svg width="15" height="15" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="currentColor" stroke-width="4"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="4"/></svg>Table 7 · The Copper Kettle <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:.1em;color:var(--ink-faint)">VENUTENT</span></div><div class="g-sub">Need something? Tap below — your server gets it right away.</div>
+<div class="req-grid">
+<button class="req-btn" type="button" data-req="Call a server" data-msg="A server is on the way to Table 7.">Call a server</button>
+<button class="req-btn" type="button" data-req="The bill, please" data-msg="The bill is being prepared for Table 7.">The bill, please</button>
+<button class="req-btn" type="button" data-req="Water, please" data-msg="Water is on its way to Table 7.">Water, please</button>
+<button class="req-btn" type="button" data-req="Refill my drink" data-msg="Your server knows — a refill is coming to Table 7.">Refill my drink</button>
+</div>
+<p class="guest-status" id="guestStatus" role="status">Between requests, this screen runs the venue's promos — with the VenuTent mark in the corner.</p>
+</div><p class="mock-label">The guest's tent — touchscreen tier</p></div>
+<div><div class="panel panel-dark staff-screen" aria-label="Mock of the staff alert view">
+<div class="s-head"><span>Staff alerts</span><span class="live">● LIVE</span></div>
+<div id="alertList"><div class="alert-row"><span class="a-table">TABLE 4</span><span class="a-req">The bill, please</span><span class="a-time">2 min ago</span><button type="button" class="a-done">Done</button></div></div>
+<p class="staff-empty" id="alertEmpty" style="display:none;">All caught up — no open requests.</p>
+</div><p class="mock-label">The staff view — bar tablet or staff phone</p></div>
+</div>
+<ul class="svc-points">
+<li><strong>Requests only — deliberately</strong>The first version does four simple things: a server, the bill, water, a refill. No ordering, no payment, no menu on the tent. The server still takes the order and brings the bill, which is exactly what the diner-preference research says guests want — the tent just removes the wait to get their attention.</li>
+<li><strong>What it needs</strong>This layer runs on the touchscreen tent tier and needs a staff-side alert view — a tablet at the bar or a phone in a server's pocket. The base signage kit is unchanged; service requests are an upgrade tier a venue can switch on when it is ready, not a different product.</li>
+<li><strong>Not a chain ordering tablet</strong>Chain tabletop systems are built for full ordering and payment, with the licensing, payment processing and support that carries. VenuTent's service layer is four big buttons for independent venues — a different job, a different buyer, and none of the payment machinery.</li>
+</ul>
+</div></section>
+
+<section class="light-sec" id="brand"><div class="wrap">
+<div class="sec-head"><span class="k-label">Brand identity</span><h2>A mark an owner recognises at a glance</h2><p>The same logo lives everywhere: the nav of this page, the base of every device, the corner of every screen while a promo plays, and full-screen when a device wakes up. No gradients, no effects — it has to work at 16 pixels in a browser tab and at two feet on a bar top.</p></div>
+<div class="brand-grid">
+<div class="brand-hero">
+<a class="logo-lockup" href="#top" aria-label="VenuTent"><svg class="logo-mark" width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="3.5"/><path d="M7 41 H41" stroke="currentColor" stroke-width="2" opacity=".35"/></svg><span class="logo-type" style="font-size:2rem">Venu<span>Tent</span></span></a>
+<p class="tagline">Every table. Every screen. One app.</p>
+<p class="constr"><strong>How the mark is built.</strong> The inverted V is the A-frame tent itself — the folded card already standing on every table. The single brass line inside it is the screen: the one horizontal that turns paper into a display. The short baseline grounds it, the way a tent sits on a table. Brass appears only on that line, nowhere else in the mark, so the eye learns it fast. On devices, the rule is simple: idle screen, full logo centred; promo playing, small logo in the corner; and the wordmark engraved on the base, always.</p>
+<div class="mini-logos">
+<figure><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="3.5"/></svg><figcaption>Nav · 30 px</figcaption></figure>
+<figure><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="4"/></svg><figcaption>Favicon · 16 px</figcaption></figure>
+<figure><span class="logo-type" style="font-size:.95rem">Venu<span>Tent</span></span><figcaption>Wordmark only</figcaption></figure>
+</div>
+</div>
+<div>
+<div class="swatch-row">
+<div class="swatch"><i style="background:#14161A"></i><b>Ink</b><span>#14161A · text &amp; mark</span></div>
+<div class="swatch"><i style="background:#8A5E1F"></i><b>Brass</b><span>#8A5E1F · screen line only</span></div>
+</div>
+<div class="swatch-row" style="border-top:0;border-radius:0 0 12px 12px">
+<div class="swatch"><i style="background:#F4F1EA"></i><b>Paper</b><span>#F4F1EA · background</span></div>
+<div class="swatch"><i style="background:#F1E8D3"></i><b>Brass tint</b><span>#F1E8D3 · selected states</span></div>
+</div>
+<div class="type-spec">
+<p class="t1">Bold Manrope for headlines. Newsreader inside the screens.</p>
+<p class="t2">Manrope ExtraBold, set tight, carries the sales-page headlines the way a real product site does. Newsreader, a quiet editorial serif, is reserved for what guests read on the devices themselves — the special, the event, the menu. IBM Plex Mono is used only for small caps labels and figures that must line up.</p>
+</div>
+<p class="fineprint">The name, stated plainly: VenuTent was selected on November 28, 2026 — venue plus tent, the customer and the product in one word. It still needs formal CIPO trademark, NUANS, domain and social-handle checks before registration or public use.</p>
+</div>
+</div>
+</div></section>
+
+<section class="light-sec" id="problem"><div class="wrap">
+<div class="sec-head"><span class="k-label">The problem</span><h2>The most valuable advertising space in the building is a folded piece of card</h2><p>A guest sits in front of a table tent for the entire visit. It promotes whatever was true the day it was printed — and specials, prices and events change faster than any venue reprints.</p></div>
+<div class="problem-rows">
+<div class="problem-row"><span class="stat">Daily</span><h3>Specials change faster than print</h3><p>The printed tent on the table right now is advertising last month's special, at last season's price, for an event that already happened. Reprinting for every change is slow and costs money each time, so most venues simply stop updating — and the tent becomes furniture.</p></div>
+<div class="problem-row"><span class="stat">85%</span><h3>Diners still want the physical menu</h3><div><p>TouchBistro's 2024 survey of 1,000 Canadian diners found 85% prefer a physical menu and a server over a QR code or kiosk; Lightspeed's Canadian survey put the physical-menu preference at 90%, with 36% saying they hate QR menus. Any product that tries to replace the menu or the server starts by annoying the guest. VenuTent replaces only the promo card — the menu and the server stay.</p><span class="src">Sources: TouchBistro 2024; Lightspeed Canada consumer survey</span></div></div>
+<div class="problem-row"><span class="stat">US$</span><h3>The one full-kit option bills in American dollars</h3><p>The only company selling this exact kit today is American. A Canadian venue buying from it faces USD billing, and cross-border shipping, duty and warranty returns. There is no Canadian installer to call when a screen dies on a Friday night. VenuTent launches first in Canada precisely to close that gap — local install, CAD billing, a local call when it matters.</p></div>
+</div>
+</div></section>
+
+<section class="light-sec" id="landscape"><div class="wrap">
+<div class="sec-head"><span class="k-label">The landscape</span><h2>TV signage is a price war. The table is unclaimed.</h2><p>Anyone in Niagara can put promos on a TV this afternoon for the price of a streaming subscription. What none of the established players sell — in Canada, at any price — is the managed screen on the table, bundled with the TV and run from the same phone app.</p></div>
+<div class="table-wrap"><table>
+<caption>Who sells what, as listed in November 2026</caption>
+<thead><tr><th scope="col">Player</th><th scope="col">Base</th><th scope="col">TV screens</th><th scope="col">Table screens</th><th scope="col">One app for both</th><th scope="col">Price</th></tr></thead>
+<tbody>
+<tr><td data-l="Player">Yodeck</td><td data-l="Base">Greece / global</td><td data-l="TV screens"><span class="yes">Yes</span></td><td data-l="Table screens"><span class="no">No</span></td><td data-l="One app"><span class="no">—</span></td><td data-l="Price">US$8 / screen / mo</td></tr>
+<tr><td data-l="Player">OptiSigns</td><td data-l="Base">USA</td><td data-l="TV screens"><span class="yes">Yes</span></td><td data-l="Table screens"><span class="no">No</span></td><td data-l="One app"><span class="no">—</span></td><td data-l="Price">US$10 / screen / mo (C$13.50 on GetApp Canada)</td></tr>
+<tr><td data-l="Player">NoviSign</td><td data-l="Base">Israel / global</td><td data-l="TV screens"><span class="yes">Yes</span></td><td data-l="Table screens"><span class="no">No</span></td><td data-l="One app"><span class="no">—</span></td><td data-l="Price">≈US$14 / screen / mo · runs 292 boards in 73 Freshslice Pizza restaurants in Canada</td></tr>
+<tr><td data-l="Player">Rise Vision</td><td data-l="Base">Ontario</td><td data-l="TV screens"><span class="yes">Yes</span></td><td data-l="Table screens"><span class="no">No</span></td><td data-l="One app"><span class="no">—</span></td><td data-l="Price">$11–12 / display / mo</td></tr>
+<tr><td data-l="Player">TelemetryTV</td><td data-l="Base">Vancouver</td><td data-l="TV screens"><span class="yes">Yes</span></td><td data-l="Table screens"><span class="no">No</span></td><td data-l="One app"><span class="no">—</span></td><td data-l="Price">US$8–16 / device / mo</td></tr>
+<tr><td data-l="Player">Atmosphere TV</td><td data-l="Base">USA, sold in Canada</td><td data-l="TV screens"><span class="yes">Yes</span></td><td data-l="Table screens"><span class="no">No</span></td><td data-l="One app"><span class="no">—</span></td><td data-l="Price">Entertainment TV free; signage add-on $50 / mo or $450 / yr</td></tr>
+<tr><td data-l="Player">Plug-In Promotions (PluginOS)</td><td data-l="Base">West Virginia, USA</td><td data-l="TV screens"><span class="yes">Yes</span></td><td data-l="Table screens"><span class="yes">Yes</span></td><td data-l="One app"><span class="yes">Yes</span></td><td data-l="Price">Bundle US$299.99 + US$49.99 / mo; US$10 / device / mo. No confirmed Canadian pricing, shipping or named Canadian customer</td></tr>
+<tr class="venu-row"><td data-l="Player">VenuTent</td><td data-l="Base">Niagara, Ontario — launch market: Canada</td><td data-l="TV screens"><span class="yes">Yes</span></td><td data-l="Table screens"><span class="yes">Yes</span></td><td data-l="One app"><span class="yes">Yes</span></td><td data-l="Price">Launch Bundle C$379 + C$64 / mo for 4 devices, billed in CAD, installed and supported locally</td></tr>
+</tbody></table></div>
+<p class="fineprint">Competitor prices are the public list prices found in November 2026 research (company sites and GetApp Canada); USD figures are shown as listed. The “no verified Canadian full-kit competitor” claim is exactly that — a research finding, stated with its limits.</p>
+</div></section>
+
+<section class="light-sec" id="numbers"><div class="wrap">
+<div class="sec-head"><span class="k-label">The business model</span><h2>Modest hardware margin. Rent on every screen, every month.</h2><p>The model is proven by the US player: the money is not the device sale, it is the per-screen monthly fee that runs for as long as the venue stays. VenuTent's Canadian launch pricing buys the venue CAD billing, local installation and a local warranty call.</p></div>
+<div class="price-grid">
+<article class="price-col"><h3>Starter kit — launch pricing</h3><p class="amount">C$64 <span>/ month for all 4 devices</span></p><p>Plus C$379 upfront for the Launch Bundle — or $0 upfront on a 12-month term.</p><ul><li>1 TV stick + 3 battery table tents + charging dock</li><li>VenuTent app, templates and scheduling included</li><li>Installed in person; staff shown the closing routine</li><li>Battery replacement and warranty handled locally</li></ul></article>
+<article class="price-col"><h3>Each additional device</h3><p class="amount">C$16 <span>/ month per device</span></p><p>Single tent C$169 · dual-sided C$199–229 · TV stick C$79. Hardware reality check: the TV stick class retails in Canada around C$79.99, and this class of charging tent lists at US$85–108 per unit from the manufacturer — so the subscription, not the hardware, carries the business.</p><ul><li>Same app, same push — no extra setup per screen</li><li>Every added screen is near-pure recurring revenue</li><li>Churn protection: content lives in the owner's routine</li></ul></article>
+</div>
+<div class="calc" aria-label="Revenue model calculator">
+<h3>Run the model yourself</h3><p class="sub">Drag the sliders. Every figure below comes only from the launch pricing above — no market-size claims, no invented venue counts.</p>
+<div class="calc-controls">
+<div><label for="venues">Paying venues <output id="venuesOut" for="venues">25</output></label><input type="range" id="venues" min="5" max="200" step="5" value="25" /></div>
+<div><label for="tentsPer">Table tents per venue <output id="tentsOut" for="tentsPer">6</output></label><input type="range" id="tentsPer" min="3" max="16" step="1" value="6" /></div>
+</div>
+<div class="calc-out">
+<div class="cell"><span class="v" id="outScreens">175</span><span class="k">screens under management (TVs + tents)</span></div>
+<div class="cell"><span class="v" id="outMrr">C$2,613</span><span class="k">monthly recurring revenue</span></div>
+<div class="cell"><span class="v" id="outArr">C$31,356</span><span class="k">annual recurring revenue</span></div>
+</div>
+<p class="assump">Assumptions, all adjustable in a live model: starter kit at C$64/month including the first 3 tents; each further tent at C$13.50/month (bundle-rate midpoint). Excludes upfront hardware payments, installation fees and churn — it is a floor sketch of the subscription line, not a forecast.</p>
+</div>
+</div></section>
+
+<section class="light-sec" id="ads"><div class="wrap">
+<div class="sec-head"><span class="k-label">Advertising — a later phase</span><h2>Once the screens exist, the spare slots are worth money</h2><p>A venue's own promos run most of the time — but no venue fills every slot, on every screen, all day. Venues that opt in can let VenuTent sell those spare slots to local businesses and brands, and share in what the ads earn. The venue's tables start paying the venue back.</p></div>
+<div class="ads-flow">
+<div class="ads-step"><span class="step-n">STEP 1</span><h3>The venue opts in</h3><p>Advertising is off by default and on only by choice. The venue sets which slots are available — say, one slot in the rotation outside its own peak promo times — and can change its mind at any time.</p></div>
+<div class="ads-step"><span class="step-n">STEP 2</span><h3>Local businesses buy the reach</h3><p>The gym down the street, a realtor, a car dealership, a concert promoter, a national brand's local franchise. What they are buying is measured in metres: a screen in front of a seated, settled guest, in a specific neighbourhood, for the length of a meal.</p></div>
+<div class="ads-step"><span class="step-n">STEP 3</span><h3>Both sides earn</h3><p>VenuTent sells, serves and reports the ads, and takes its share. The venue receives a revenue share of the ads shown on its own tables — a second income line from furniture it already owns, on top of the promos it runs for itself.</p></div>
+</div>
+<h3 class="rules-head">The control rules — non-negotiable, and part of the pitch</h3>
+<ul class="plain-list rules">
+<li><strong>The venue's own promos always take priority.</strong>Ads only ever fill slots the venue is not using. The moment the venue pushes a special, its content wins the screen — an ad never delays it.</li>
+<li><strong>The venue approves the categories in advance.</strong>Before a single ad runs, the venue chooses what may appear on its tables and blocks what may not — for example politics, or alcohol in a family restaurant.</li>
+<li><strong>No competitor ads without the venue's consent.</strong>A rival restaurant's ad never shows on your tables by default. Competitor categories are excluded unless the venue explicitly agrees otherwise.</li>
+<li><strong>One toggle pauses everything.</strong>Private event, busy Friday, a quiet memorial lunch upstairs — ads off in one tap, back on only when the venue says so.</li>
+<li><strong>Every ad is labelled as an ad.</strong>Guests always know the difference between the venue talking and an advertiser talking. Trust in the screen is what makes the slots worth buying.</li>
+<li><strong>The venue sees what ran.</strong>Simple reporting: which ads played, how often, and what the venue earned from them. No black box.</li>
+</ul>
+<div class="note-box" style="margin-top:1.5rem"><strong>Phase note, stated plainly:</strong> this layer comes later, on purpose. One venue's tables are not an advertising product — a city's worth of screens is. The ad layer switches on market by market, only once enough screens are live in that market to be worth an advertiser's money. Pilot venues are promised founding terms when it does: the screens that built the network share in it first.</div>
+<p class="fineprint">The investor read: the subscription is the floor, advertising is the multiplier. Media revenue carries none of the per-venue hardware and install cost the subscription carries, and every new venue makes the spare slots on every existing screen worth more — the network is the asset, and it only exists because the signage business built it first.</p>
+</div></section>
+
+<section class="light-sec" id="expansion"><div class="wrap">
+<div class="sec-head"><span class="k-label">Expansion — global vision, disciplined order</span><h2>Launch in Canada. Prove it. Then take it anywhere venues welcome it.</h2><p>To be unmistakable: <strong>VenuTent launches first in Canada, starting in Niagara, Ontario.</strong> Nothing in this section is a launch market except Canada. Africa and the rest of the world are later phases only — planned, not operating — and each new market is entered only when it earns entry.</p></div>
+<div class="problem-rows">
+<div class="problem-row"><span class="stat">Phase 1</span><h3>Canada first — Niagara &amp; Ontario, then Canada-wide</h3><p>The launch. Validate with 20 venues and 5 owners in Niagara, run 3–5 paid pilots, then expand in rings — Hamilton and Burlington, the GTA through a reseller or part-time installer — before a Canada-wide rollout. Chains come last in Canada too: they will demand head-office control, proof-of-play reporting and French templates, and VenuTent will meet them with pilot data in hand. Canada is where the model is proven, priced and debugged. No other market opens until this one works.</p></div>
+<div class="problem-row"><span class="stat">Phase 2</span><h3>Africa next — Nigeria first, then Ghana, Kenya, South Africa</h3><div><p>Nigeria is the natural first African market: the founder was born in Nigeria, holds the connections and cultural fluency to enter credibly, and already champions Nigeria–Niagara trade links. Ghana, Kenya and South Africa follow as logical next markets. This is a planned expansion, honestly stated: there are no African operations, partners or customers today.</p><p style="margin-top:.6rem"><strong>Why the product fits African hospitality.</strong> Battery tents that also charge guests' phones matter more where power cuts are routine — the tent keeps promoting, and keeps charging, when the mains drop. Owners already run their businesses from their phones, so a phone-first control app is the natural interface. And bars, restaurants and lounges are social hubs where a table is occupied for hours — the screen in front of a settled guest is worth more, for longer.</p><p style="margin-top:.6rem"><strong>What must be adapted — not copied over.</strong> A lower price point or a leasing model; billing in local currency with mobile money alongside cards; a local partner and installer model in each country; local content and languages in the templates; and local electrical and radio certification, country by country, before a single unit is sold.</p></div></div>
+<div class="problem-row"><span class="stat">Phase 3</span><h3>The rest of the world — market by market, through local partners</h3><div><p>Anywhere independent venues welcome the idea is, in principle, a VenuTent market — but entry is gated, not assumed. A market opens only when four criteria are met: <strong>(1)</strong> enough independent-venue density; <strong>(2)</strong> a local install and service partner; <strong>(3)</strong> payment and currency readiness; and <strong>(4)</strong> local certification for the hardware, secured in advance.</p><p style="margin-top:.6rem">Named only as possibilities, not commitments: the <strong>United States</strong>, the <strong>United Kingdom</strong>, the <strong>Caribbean</strong>, and the <strong>Middle East</strong>. If the criteria are not met, the market waits — that restraint is what keeps a global vision credible.</p></div></div>
+</div>
+</div></section>
+
+<section class="light-sec" id="roadmap"><div class="wrap">
+<div class="sec-head"><span class="k-label">Go to market</span><h2>Prove it on Niagara tables first. Then earn each next market.</h2><p>The honest gap in this plan is stated up front: there is no local proof yet that owners will manage table screens nightly. So the first product is not the app — it is the answer to that question. The launch is Canada, and only Canada, until that answer is yes.</p></div>
+<div class="road">
+<div class="road-step"><span class="when">Launch · Step 1 — Validate</span><h3>One week, 20 venues, 5 owners</h3><div><p>Walk 20–30 bars, restaurants and cafés across St. Catharines, Niagara Falls and Welland. Count what is actually on their tables and TVs today. Then ask five owners one question:</p><ul><li>“Would you pay about C$64 a month to change the special on every table from your phone?”</li><li>Their answers decide whether sample hardware gets ordered — not a pitch deck.</li></ul></div></div>
+<div class="road-step"><span class="when">Launch · Step 2 — Pilot</span><h3>3–5 paid pilots in Niagara</h3><div><p>A 30-day <em>paid</em> pilot — never free forever. VenuTent installs the kit and builds the venue's first ten templates. The venue keeps it only if:</p><ul><li>Staff update content in weeks 2 and 3 without help, and</li><li>The promoted special or event measurably sells more.</li></ul><p>One bar, one independent restaurant, one café — then a salon or clinic waiting room, where the same TV-plus-display kit works without table tents.</p></div></div>
+<div class="road-step"><span class="when">Then · Steps 3–5 — Expand in order</span><h3>Canada-wide, then Africa, then the world</h3><div><ul><li><strong>Canada-wide:</strong> Hamilton and Burlington independents next, then the GTA through a reseller or part-time installer. Chains last.</li><li><strong>Africa (Phase 2):</strong> Nigeria first, through a local partner/installer, with local-currency and mobile-money billing and locally certified hardware — then Ghana, Kenya and South Africa. Only once Canada is proven.</li><li><strong>Worldwide (Phase 3):</strong> further regions entered market by market through local partners, only where venue density, a service partner, payment readiness and certification are all in place. Once a market has enough screens live, the opt-in advertising layer switches on there too.</li></ul></div></div>
+</div>
+</div></section>
+
+<section class="light-sec" id="risks"><div class="wrap">
+<div class="sec-head"><span class="k-label">Risks, named plainly</span><h2>What could kill this, and what is already planned for it</h2></div>
+<div class="risk-list">
+<div class="risk"><h3>Hardware certification</h3><p>Generic imported tents carrying only CE, RoHS and FCC marks are not cleared for Canada. VenuTent sources hardware with ISED certification for WiFi and a CSA, cUL or cETL mark on chargers — and treats Health Canada's late-2025 consultation on new lithium-battery rules as a design input. The same discipline applies in every later market: local certification, per country, before launch there.</p></div>
+<div class="risk"><h3>Charging and theft are the daily work</h3><p>The app is the easy part. The real operations are the closing routine — collect the tents, dock them, wipe them — and keeping screens on tables. That labour is priced into the pitch and taught at install; docks and security mounts are part of the kit, not accessories.</p></div>
+<div class="risk"><h3>Accessibility (AODA)</h3><p>Ontario venues need an accessible alternative on request: real text rather than images of text, and strong contrast. VenuTent templates are built to that standard from the start — it is a template-design rule, not a retrofit.</p></div>
+<div class="risk"><h3>Quebec comes later, on purpose</h3><p>Menus and signage in Quebec must be in French, with French no less prominent than English. VenuTent does not promise Quebec until templates are French-first. Ontario and the rest of English Canada are a large enough first market — and the same local-language discipline will govern every international market.</p></div>
+<div class="risk"><h3>Music licensing</h3><p>Silent promos for the venue itself need no licence. If a venue's screens ever play music or TV audio, the venue needs SOCAN and Re:Sound coverage through Entandem — a consumer streaming account does not cover a business. VenuTent's v1 content is silent by design.</p></div>
+<div class="risk"><h3>The demand question</h3><p>The largest risk is the simplest: owners may not want to manage table screens. That is why validation comes before hardware orders, why pilots are paid, and why the pilot pass/fail test is staff behaviour in weeks 2 and 3 — not the owner's enthusiasm in week 1.</p></div>
+</div>
+</div></section>
+
+<section class="light-sec" id="pilot" style="padding-top:0;border-top:0"><div class="wrap">
+<div class="cta-card">
+<span class="k-label">For venues</span>
+<h2>Ready to see it live?</h2>
+<p>Book a free demo and see VenuTent running on a real table and a real TV, or join the Niagara pilot cohort and lock in launch pricing. Every pilot kit comes with a 30-day guarantee and month-to-month terms after the pilot — no long contract.</p>
+<div class="demo-cta">
+<a class="btn btn-brass" href="#how">Book a free demo</a>
+<a class="btn btn-light" href="#bundles">Join the pilot</a>
+</div>
+<p style="font-size:.82rem;color:#8A948E;margin-top:1.2rem">Internal review version — demo and pilot requests are not yet being taken publicly.</p>
+</div>
+</div></section>
+
+<section class="black-sec ask" id="ask"><div class="wrap">
+<span class="k-label">The opportunity</span>
+<h2>A proven American model, an empty Canadian table, and a local who can install it.</h2>
+<p class="lede">VenuTent launches first in Canada — a pre-revenue concept with its research done and its first test designed. The founding advantage is not technology — the technology is deliberately ordinary. It is local trust: a Niagara founder with a software background and a contracting network that already walks into these venues, able to install on a Tuesday and be back Friday if a screen misbehaves. Prove it here, and the same local-partner playbook — refined in Canada, extended first to Nigeria and Africa — is what carries VenuTent worldwide.</p>
+<div class="ask-grid">
+<div class="ask-col"><h3>What early capital does</h3><p>Funds the validation sprint and the first pilot kits: sample certified hardware, the version-1 app build, template design, and installation time across 3–5 Niagara venues.</p></div>
+<div class="ask-col"><h3>What success looks like in 90 days</h3><p>Five paying venues, staff updating content unprompted, and one measured sales lift on a promoted special — the three facts that turn this overview into a priced round.</p></div>
+<div class="ask-col"><h3>What an investor gets now</h3><p>Ground-floor position in the Canadian launch of a category the US has already validated per screen, per month — before the table fills up, with a credible, gated path from Canada to Africa to the world.</p></div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<div>
+<a class="logo-lockup" href="#top" aria-label="VenuTent"><svg class="logo-mark" width="26" height="26" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 38 L24 11 L39 38" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="square"/><path d="M17 29 H31" stroke="#8A5E1F" stroke-width="3.5"/><path d="M7 41 H41" stroke="currentColor" stroke-width="2" opacity=".35"/></svg><span class="logo-type">Venu<span>Tent</span></span></a>
+<p style="margin-top:.7rem;max-width:38ch">Digital table tents and TV digital signage for bars and restaurants. Every table. Every screen. One app.</p>
+</div>
+<div class="f-cols">
+<div><b>Products</b><a href="#products">Digital Table Tents</a><a href="#products">Dual-Sided Tents</a><a href="#products">VenuTent TV Stick</a><a href="#bundles">Launch Bundles</a></div>
+<div><b>Company</b><a href="#how">How it works</a><a href="#network">Launch plan</a><a href="#expansion">Expansion</a><a href="#ask">Investors</a></div>
+<div><b>Review</b><a href="#brand">Brand identity</a><a href="#landscape">Competitors</a><a href="#risks">Risks</a></div>
+</div>
+</div>
+<div class="wrap" style="margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1.2rem">
+<span>Internal review version — not published, pending approval. · Launch market: Canada (Niagara, Ontario) · Prepared November 2026 · Concept stage — pricing shown is proposed launch pricing in CAD; competitor figures are public list prices from November 2026 research. Africa and other regions are planned later phases, not current operations. Page structure modelled on the category leader's product-site flow; all copy, pricing, branding and product visuals are VenuTent's own.</span>
+</div></footer>
+
+<script>
+(function(){var t=document.getElementById("tickerTrack");if(t){t.innerHTML+=t.innerHTML;}})();
+</script>
+<script>
+(function(){
+var out=document.getElementById("bundleQty"),foot=document.getElementById("bundleFoot"),qty=1;
+document.querySelectorAll("[data-qty]").forEach(function(b){b.addEventListener("click",function(){qty=Math.max(1,Math.min(9,qty+parseInt(b.getAttribute("data-qty"),10)));out.textContent=qty;foot.textContent=qty+(qty===1?" bundle = 4":" bundles = "+(qty*4))+" devices · C$"+(379*qty).toLocaleString("en-CA")+" + C$"+(64*qty)+"/mo";});});
+})();
+</script>
+<script>
+(function(){
+var WHY=[
+{k:"Set it once",h:"Happy Hour, on time",bg:"#6B4A1A",fg:"#F7EBCB",t:"Schedule promotions",x:"Set the week's promos once and every screen follows the clock — lunch special at noon, happy hour at four, event night on Friday. No reprinting, no reminding staff, no stale tent cards."},
+{k:"While you work",h:"Guests order what they see",bg:"#2C4A3A",fg:"#E4EFE0",t:"Sells while you serve",x:"Your highest-margin drinks, apps and specials rotate in front of every seated guest, so they point at the screen when they order. The right promo at the right time, on every table, all service long."},
+{k:"At the table",h:"Phones charge here",bg:"#354A5E",fg:"#DCE8F2",t:"Charges any phone",x:"A dead phone sends a guest home early. VenuTent tents charge guest phones at the table with a multi-cord charger, so guests stay for one more round — and keep looking at your promos while they do."},
+{k:"All service",h:"Open to close, no gaps",bg:"#3A3428",fg:"#F1EAD6",t:"Runs open to close",x:"A large swappable battery runs each tent through a full service — a minimum of 17 hours per charge on this device class — and the closing routine is simple: collect, dock, wipe, ready for tomorrow."},
+{k:"Tap the screen",h:"Bill, please — Table 7",bg:"#2E3A4A",fg:"#E2E8F0",t:"Tap to request service",x:"On the touchscreen tier, guests tap for a server, the bill, water or a refill. Staff see the table number instantly. Requests only — no ordering, no payment, no fight with the venue's POS."},
+{k:"Quiet slots",h:"Local ads, venue approved",bg:"#54402A",fg:"#F3E7CE",t:"Ads in spare slots",x:"When a market has enough screens live, venues can opt in to paid local ads in spare slots — venue-approved categories only, own promos always first, and a revenue share back to the venue."},
+{k:"One tap",h:"Review us on Google",bg:"#22483A",fg:"#EAF3E4",t:"Reviews & menus",x:"Put the Google review QR in front of a happy guest at the exact right moment, and keep a good-looking menu one tap away — built in the app, updated in seconds, never reprinted."}];
+var btns=Array.prototype.slice.call(document.querySelectorAll(".why-btn"));
+var scr=document.getElementById("whyScreen");
+function show(i){var w=WHY[i];btns.forEach(function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false");});scr.style.background=w.bg;scr.style.color=w.fg;document.getElementById("whyKicker").textContent=w.k;document.getElementById("whyHead").textContent=w.h;document.getElementById("whyNum").textContent="0"+(i+1)+" / 07";document.getElementById("whyTitle").textContent=w.t;document.getElementById("whyText").textContent=w.x;}
+btns.forEach(function(b){b.addEventListener("click",function(){show(parseInt(b.getAttribute("data-why"),10));});});
+})();
+</script>
+<script>
+(function(){
+var TEMPLATES={
+happy:{kicker:"Weekdays · 4–6 PM",head:"Happy Hour",sub:"$6 house pours · half-price apps",bg:"#6B4A1A",fg:"#F7EBCB",name:"Happy Hour"},
+special:{kicker:"Tonight only",head:"Chef's Special",sub:"Pan-seared pickerel · $24",bg:"#2C4A3A",fg:"#E4EFE0",name:"Daily Special"},
+event:{kicker:"Friday · 8 PM",head:"Live Music Night",sub:"The Harbour Trio · no cover",bg:"#2E3A4A",fg:"#E2E8F0",name:"Event Night"},
+newitem:{kicker:"Just added",head:"New: Smash Burger",sub:"Double-stack, house sauce · $17",bg:"#6B3A2A",fg:"#F7E3D3",name:"New Item"},
+review:{kicker:"Enjoying your visit?",head:"Review us on Google",sub:"Scan the code — it takes 30 seconds",bg:"#354A5E",fg:"#DCE8F2",name:"Review QR"},
+menu:{kicker:"The Copper Kettle",head:"Full Menu",sub:"Starters · mains · desserts · drinks",bg:"#3A3428",fg:"#F1EAD6",name:"Full Menu"}};
+var current="happy",target="both";
+var tvScreen=document.getElementById("tvScreen");
+var tents=Array.prototype.slice.call(document.querySelectorAll("[data-tent]"));
+var status=document.getElementById("pushStatus");
+function paint(screen,tpl){screen.style.background=tpl.bg;screen.style.color=tpl.fg;screen.querySelector('[data-f="kicker"]').textContent=tpl.kicker;screen.querySelector('[data-f="head"]').textContent=tpl.head;screen.querySelector('[data-f="sub"]').textContent=tpl.sub;}
+function applyTargets(){tvScreen.classList.toggle("screen-dim",target==="tents");tents.forEach(function(t){t.classList.toggle("screen-dim",target==="tv");});}
+function push(announce){var tpl=TEMPLATES[current];if(target!=="tents")paint(tvScreen,tpl);if(target!=="tv")tents.forEach(function(t){paint(t,tpl);});applyTargets();if(announce){var where=target==="both"?"the TV and all 3 table tents":(target==="tv"?"the TV only":"the table tents only");status.textContent=tpl.name+" pushed — now live on "+where+".";}}
+document.querySelectorAll(".tpl").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll(".tpl").forEach(function(b){b.setAttribute("aria-pressed","false");});btn.setAttribute("aria-pressed","true");current=btn.getAttribute("data-tpl");status.textContent=TEMPLATES[current].name+" selected. Hit push to send it to the screens.";});});
+document.querySelectorAll(".target").forEach(function(btn){btn.addEventListener("click",function(){document.querySelectorAll(".target").forEach(function(b){b.setAttribute("aria-pressed","false");});btn.setAttribute("aria-pressed","true");target=btn.getAttribute("data-target");applyTargets();});});
+document.getElementById("pushBtn").addEventListener("click",function(){push(true);});
+push(false);
+var venues=document.getElementById("venues"),tentsPer=document.getElementById("tentsPer");
+var fmt=function(n){return "C$"+Math.round(n).toLocaleString("en-CA");};
+function calc(){var v=parseInt(venues.value,10),t=parseInt(tentsPer.value,10);document.getElementById("venuesOut").textContent=v;document.getElementById("tentsOut").textContent=t;var perVenue=64+Math.max(0,t-3)*13.5;var mrr=Math.round(v*perVenue);document.getElementById("outScreens").textContent=(v*(t+1)).toLocaleString("en-CA");document.getElementById("outMrr").textContent=fmt(mrr);document.getElementById("outArr").textContent=fmt(mrr*12);}
+venues.addEventListener("input",calc);tentsPer.addEventListener("input",calc);calc();
+})();
+</script>
+<script>
+(function(){
+var list=document.getElementById("alertList"),empty=document.getElementById("alertEmpty"),gStatus=document.getElementById("guestStatus");
+function refreshEmpty(){empty.style.display=list.children.length?"none":"block";}
+function wireDone(btn){btn.addEventListener("click",function(){var row=btn.closest(".alert-row");if(row)row.remove();refreshEmpty();});}
+list.querySelectorAll(".a-done").forEach(wireDone);
+document.querySelectorAll(".req-btn").forEach(function(btn){btn.addEventListener("click",function(){var row=document.createElement("div");row.className="alert-row";var table=document.createElement("span");table.className="a-table";table.textContent="TABLE 7";var req=document.createElement("span");req.className="a-req";req.textContent=btn.getAttribute("data-req");var time=document.createElement("span");time.className="a-time";time.textContent="just now";var done=document.createElement("button");done.type="button";done.className="a-done";done.textContent="Done";wireDone(done);row.appendChild(table);row.appendChild(req);row.appendChild(time);row.appendChild(done);list.insertBefore(row,list.firstChild);refreshEmpty();gStatus.textContent=btn.getAttribute("data-msg");});});
+refreshEmpty();
+})();
+</script>
+<script>
+(function(){
+var stage=document.getElementById("storyStage");if(!stage)return;
+var tv=document.getElementById("storyTv");
+var tents=Array.prototype.slice.call(stage.querySelectorAll("[data-story-tent]"));
+var steps=Array.prototype.slice.call(document.querySelectorAll(".story-step"));
+var toggle=document.getElementById("storyToggle"),status=document.getElementById("storyStatus"),bar=document.getElementById("storyBarFill"),pushEl=document.getElementById("storyPush");
+var FACES={
+happy:{kicker:"Weekdays · 4–6 PM",head:"Happy Hour",sub:"$6 house pours · half-price apps",bg:"#6B4A1A",fg:"#F7EBCB"},
+special:{kicker:"Tonight only",head:"Chef's Special",sub:"Pan-seared pickerel · $24",bg:"#2C4A3A",fg:"#E4EFE0"},
+ad:{kicker:"Advertisement",head:"Harbour Brewing Co.",sub:"New lager — now pouring next door",bg:"#54402A",fg:"#F3E7CE"}};
+var LABELS={1:"Step 1 of 5 — the owner picks tonight's special and pushes.",2:"Step 2 of 5 — the TV and both tables now show the special.",3:"Step 3 of 5 — a guest at Table 7 taps for the bill.",4:"Step 4 of 5 — the request lands on the staff view instantly.",5:"Step 5 of 5 — a quiet moment: one table runs a paid local ad. The venue's own promo returns next."};
+function paint(el,face){el.style.background=face.bg;el.style.color=face.fg;el.querySelector('[data-sf="kicker"]').textContent=face.kicker;el.querySelector('[data-sf="head"]').textContent=face.head;el.querySelector('[data-sf="sub"]').textContent=face.sub;}
+var step=1,playing=false,timer=null,startedAt=0,elapsedBase=0,STEP_MS=2100,TOTAL=STEP_MS*5;
+function render(){stage.setAttribute("data-step",String(step));steps.forEach(function(b,i){b.setAttribute("aria-current",i===step-1?"true":"false");});
+if(step===1){paint(tv,FACES.happy);tents.forEach(function(t){paint(t,FACES.happy);});}
+else if(step===5){paint(tv,FACES.special);if(tents[0])paint(tents[0],FACES.ad);if(tents[1])paint(tents[1],FACES.special);}
+else{paint(tv,FACES.special);tents.forEach(function(t){paint(t,FACES.special);});}
+pushEl.textContent=step===1?"Push to screens":"Sent — live on 4 screens";
+status.textContent=(playing?"Playing — ":"Paused — ")+LABELS[step];}
+function tick(){var now=Date.now();var total=elapsedBase+(now-startedAt);var pos=total%TOTAL;var s=Math.floor(pos/STEP_MS)+1;bar.style.transform="scaleX("+(pos/TOTAL)+")";if(s!==step){step=s;render();}}
+function play(){if(playing)return;playing=true;startedAt=Date.now();timer=setInterval(tick,50);toggle.textContent="Pause the story";toggle.setAttribute("aria-pressed","true");render();}
+function pause(){if(!playing)return;elapsedBase+=Date.now()-startedAt;playing=false;clearInterval(timer);toggle.textContent="Play the story";toggle.setAttribute("aria-pressed","false");render();}
+toggle.addEventListener("click",function(){playing?pause():play();});
+steps.forEach(function(b){b.addEventListener("click",function(){step=parseInt(b.getAttribute("data-goto"),10);elapsedBase=(step-1)*STEP_MS;if(playing){startedAt=Date.now();}bar.style.transform="scaleX("+((step-1)/5)+")";render();});});
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(reduced){step=2;render();toggle.textContent="Play the story";status.textContent="Paused — "+LABELS[2]+" Motion is reduced on this device, so the story does not autoplay.";}
+else{render();play();}
+})();
+</script>
+<script>
+(function(){
+var els=document.querySelectorAll("[data-count]");if(!els.length)return;
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function run(el){var target=parseInt(el.getAttribute("data-count"),10);if(reduced){el.textContent=target;return;}var t0=null;function frame(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(frame);}requestAnimationFrame(frame);}
+if(!("IntersectionObserver" in window)){els.forEach(run);return;}
+var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target);}});},{threshold:.4});
+els.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>

@@ -525,6 +525,23 @@ tr.venu-row td{background:var(--accent-soft)}
 .ads-step .step-n{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--accent);font-size:.78rem;letter-spacing:.12em}
 .ads-step h3{font-size:1.02rem;margin:.4rem 0;letter-spacing:-0.01em}
 .ads-step p{color:var(--ink-soft);font-size:.94rem;line-height:1.6}
+.ad-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.75rem}
+@media (max-width:56rem){.ad-tiers{grid-template-columns:1fr}}
+.ad-tier{border:1px solid var(--line);background:var(--paper-raise);border-radius:14px;padding:1.5rem 1.4rem;display:flex;flex-direction:column}
+.ad-tier.hot{border-color:var(--accent);background:var(--accent-soft)}
+.ad-tier .at-tag{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.ad-tier h3{font-size:1.15rem;margin-top:.5rem;letter-spacing:-0.01em}
+.ad-tier .at-price{font-family:"Newsreader",serif;font-size:2.1rem;line-height:1.05;margin-top:.7rem}
+.ad-tier .at-price span{font-family:"Manrope",sans-serif;font-size:.88rem;color:var(--ink-soft)}
+.ad-tier .at-was{font-size:.86rem;color:var(--ink-faint);margin-top:.2rem}
+.ad-tier .at-was s{color:var(--ink-faint)}
+.ad-tier p{color:var(--ink-soft);font-size:.92rem;line-height:1.6;margin-top:.6rem}
+.ads-format{margin-top:1.1rem;font-size:.9rem;color:var(--ink-soft);line-height:1.6;max-width:68ch}
+.ads-format strong{color:var(--ink)}
+.share-toggle{display:flex;gap:.45rem;margin-top:.75rem;flex-wrap:wrap}
+.share-btn{flex:1;min-width:12rem;border-radius:999px;border:1px solid var(--line-strong);background:var(--paper-raise);font-weight:600;font-size:.85rem;min-height:2.6rem;padding:.45rem .7rem;color:var(--ink)}
+.share-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.share-btn small{display:block;font-weight:500;font-size:.72rem;opacity:.75}
 .rules-head{font-family:"Newsreader",serif;font-weight:500;font-size:1.4rem;margin:2.75rem 0 .5rem}
 .rules{grid-template-columns:1fr 1fr;display:grid;column-gap:3rem}
 @media (max-width:52rem){.rules{grid-template-columns:1fr}}
@@ -1037,22 +1054,66 @@ footer .f-cols a{color:var(--ink-soft);text-decoration:none;display:block;font-s
 </div></section>
 
 <section class="light-sec" id="ads"><div class="wrap">
-<div class="sec-head"><span class="k-label">Advertising — a later phase</span><h2>Once the screens exist, the spare slots are worth money</h2><p>A venue's own promos run most of the time — but no venue fills every slot, on every screen, all day. Venues that opt in can let VenuTent sell those spare slots to local businesses and brands, and share in what the ads earn. The venue's tables start paying the venue back.</p></div>
+<div class="sec-head"><span class="k-label">Advertising — the ads model</span><h2>Ads that help pay for the screens</h2><p>A venue's own promos always come first — but no venue fills every slot, on every screen, all day. Venues that opt in can let local businesses buy a few of those spare slots, and share in what the ads earn. This is VenuTent's proposed launch model, in Canadian dollars: priced for neighbourhood businesses, capped so the venue still owns its screens, and split so the venue's tables start paying the venue back.</p></div>
 <div class="ads-flow">
 <div class="ads-step"><span class="step-n">STEP 1</span><h3>The venue opts in</h3><p>Advertising is off by default and on only by choice. The venue sets which slots are available — say, one slot in the rotation outside its own peak promo times — and can change its mind at any time.</p></div>
 <div class="ads-step"><span class="step-n">STEP 2</span><h3>Local businesses buy the reach</h3><p>The gym down the street, a realtor, a car dealership, a concert promoter, a national brand's local franchise. What they are buying is measured in metres: a screen in front of a seated, settled guest, in a specific neighbourhood, for the length of a meal.</p></div>
 <div class="ads-step"><span class="step-n">STEP 3</span><h3>Both sides earn</h3><p>VenuTent sells, serves and reports the ads, and takes its share. The venue receives a revenue share of the ads shown on its own tables — a second income line from furniture it already owns, on top of the promos it runs for itself.</p></div>
 </div>
-<h3 class="rules-head">The control rules — non-negotiable, and part of the pitch</h3>
+<h3 class="rules-head">What advertisers pay — three slots, priced for local businesses</h3>
+<div class="ad-tiers">
+<article class="ad-tier"><span class="at-tag">For one venue</span><h3>Neighbourhood slot</h3><p class="at-price">C$39 <span>/ month</span></p><p>One advertiser in rotation on every screen in one venue — the table tents plus the TV. The entry point for the gym down the street, the realtor, the café's favourite bakery supplier: be seen where the neighbourhood actually sits down.</p></article>
+<article class="ad-tier hot"><span class="at-tag">Across the network</span><h3>Network slot</h3><p class="at-price">C$99 <span>/ month at launch</span></p><p class="at-was">Regular price <s>C$179 / month</s></p><p>The same advertiser runs in 5 Niagara venues at once — five rooms of seated guests for less than one boosted social post usually buys in cold scrolling. Launch pricing holds while the network is young; the regular price applies as it grows.</p></article>
+<article class="ad-tier"><span class="at-tag">Peak time, one venue</span><h3>Premium slot</h3><p class="at-price">C$79 <span>/ month, per venue</span></p><p>Category exclusive — the only business of its kind on that venue's screens — and shown in the busy windows: dinner service and weekends, when every table is full and stays full longest.</p></article>
+</div>
+<p class="ads-format"><strong>Format, kept simple:</strong> ads are short and silent — a still or a short motion piece, about 10–15 seconds in the loop. No sound, no video walls of noise; the same quiet format as the venue's own promos, clearly labelled as advertising.</p>
+<h3 class="rules-head">The venue stays in control — non-negotiable, and part of the pitch</h3>
 <ul class="plain-list rules">
-<li><strong>The venue's own promos always take priority.</strong>Ads only ever fill slots the venue is not using. The moment the venue pushes a special, its content wins the screen — an ad never delays it.</li>
+<li><strong>The venue's own promos always take priority.</strong>Ads only ever fill slots the venue is not using, and paid ads are capped at about 3 slots in the loop — never more than roughly 30% of screen time. The moment the venue pushes a special, its content wins the screen — an ad never delays it.</li>
 <li><strong>The venue approves the categories in advance.</strong>Before a single ad runs, the venue chooses what may appear on its tables and blocks what may not — for example politics, or alcohol in a family restaurant.</li>
-<li><strong>No competitor ads without the venue's consent.</strong>A rival restaurant's ad never shows on your tables by default. Competitor categories are excluded unless the venue explicitly agrees otherwise.</li>
+<li><strong>The venue can block any advertiser.</strong>Categories are the first filter; individual businesses are the second. If a venue does not want a named advertiser on its screens, for any reason, that advertiser does not run there.</li>
+<li><strong>No direct competitor ever appears.</strong>A rival restaurant's or bar's ad never shows on your tables. Direct competitors of the venue are excluded outright — not by default, not unless agreed, simply never.</li>
 <li><strong>One toggle pauses everything.</strong>Private event, busy Friday, a quiet memorial lunch upstairs — ads off in one tap, back on only when the venue says so.</li>
 <li><strong>Every ad is labelled as an ad.</strong>Guests always know the difference between the venue talking and an advertiser talking. Trust in the screen is what makes the slots worth buying.</li>
 <li><strong>The venue sees what ran.</strong>Simple reporting: which ads played, how often, and what the venue earned from them. No black box.</li>
 </ul>
-<div class="note-box" style="margin-top:1.5rem"><strong>Phase note, stated plainly:</strong> this layer comes later, on purpose. One venue's tables are not an advertising product — a city's worth of screens is. The ad layer switches on market by market, only once enough screens are live in that market to be worth an advertiser's money. Pilot venues are promised founding terms when it does: the screens that built the network share in it first.</div>
+<h3 class="rules-head">What the venue earns — the split, and a worked example</h3>
+<div class="ads-flow">
+<div class="ads-step"><span class="step-n">VENUTENT SELLS IT</span><h3>The venue keeps 40%</h3><p>VenuTent finds the advertiser, sells the slot, serves the ad and reports it. The venue does nothing but approve the category — and keeps 40% of what its screens earn.</p></div>
+<div class="ads-step"><span class="step-n">THE VENUE SELLS IT</span><h3>The venue keeps 70%</h3><p>When the venue brings its own advertiser — the brewery rep, the local sponsor it already knows — the venue keeps 70%, and VenuTent takes 30% for running, serving and reporting the ad.</p></div>
+<div class="ads-step"><span class="step-n">THE POINT</span><h3>The screens can pay for themselves</h3><p>Four neighbourhood slots sold in one venue is C$156 a month in ad sales. At the standard 40% share, the venue keeps about C$62 a month — against a C$64-a-month VenuTent bundle. The signage nearly covers its own rent before it sells a single extra drink.</p></div>
+</div>
+<div class="table-wrap" style="margin-top:2rem"><table>
+<caption>Worked example — one venue, four neighbourhood slots, VenuTent-sold</caption>
+<thead><tr><th scope="col">Line</th><th scope="col">Figure</th><th scope="col">How it is worked out</th></tr></thead>
+<tbody>
+<tr><td data-l="Line">Ad slots sold</td><td data-l="Figure">4 slots</td><td data-l="How">Within the cap of about 3 paid slots in the loop at any one time, rotating across the month</td></tr>
+<tr><td data-l="Line">Price per slot</td><td data-l="Figure">C$39 / month</td><td data-l="How">Neighbourhood slot — one advertiser, every screen in the venue</td></tr>
+<tr><td data-l="Line">Total ad sales</td><td data-l="Figure">C$156 / month</td><td data-l="How">4 slots × C$39</td></tr>
+<tr><td data-l="Line">Venue share</td><td data-l="Figure">40%</td><td data-l="How">Standard split when VenuTent sells the ad</td></tr>
+<tr class="venu-row"><td data-l="Line">The venue keeps</td><td data-l="Figure">C$62.40 / month</td><td data-l="How">C$156 × 40%</td></tr>
+<tr><td data-l="Line">VenuTent bundle</td><td data-l="Figure">C$64 / month</td><td data-l="How">Launch Bundle — 3 table tents + TV stick, all 4 devices</td></tr>
+<tr><td data-l="Line">What is left to cover</td><td data-l="Figure">C$1.60 / month</td><td data-l="How">C$64 − C$62.40 — the ads cover about 98% of the bundle</td></tr>
+</tbody></table></div>
+<div class="calc" aria-label="Venue ad earnings estimator">
+<h3>Estimate a venue's ad earnings</h3><p class="sub">Drag the slider and pick who sells the ads. Every figure uses the launch model above — C$39 per neighbourhood slot, a 40% venue share when VenuTent sells it, 70% when the venue sells it, against the C$64-a-month bundle.</p>
+<div class="calc-controls" style="grid-template-columns:1fr">
+<div><label for="adSlots">Ad slots sold <output id="adSlotsOut" for="adSlots">4</output></label><input type="range" id="adSlots" min="0" max="6" step="1" value="4" /></div>
+<div><span style="font-weight:700;font-size:.92rem">Who sells the ads?</span>
+<div class="share-toggle" role="group" aria-label="Who sells the ads">
+<button type="button" class="share-btn" id="shareVenu" aria-pressed="true">VenuTent sells them<small>Venue keeps 40%</small></button>
+<button type="button" class="share-btn" id="shareVenue" aria-pressed="false">The venue sells them<small>Venue keeps 70% · VenuTent takes 30%</small></button>
+</div></div>
+</div>
+<div class="calc-out">
+<div class="cell"><span class="v" id="adOutSales">C$156</span><span class="k">total ad sales per month, at C$39 a slot</span></div>
+<div class="cell"><span class="v" id="adOutKeep">C$62.40</span><span class="k">the venue keeps per month</span></div>
+<div class="cell"><span class="v" id="adOutCover">98%</span><span class="k" id="adOutCoverNote">of the C$64/month bundle covered — C$1.60 left to pay</span></div>
+</div>
+<p class="assump">An estimate from the proposed launch prices, not a promise of sales: slots only earn once advertisers buy them, and ad sales start only after pilot venues are live (see the timing note below).</p>
+</div>
+<div class="note-box" style="margin-top:1.5rem"><strong>How the pricing was set:</strong> comparable local screen networks charge about C$100–200 a month for 5 screens in Ontario, and US$50–125 a month per screen among US local networks — and host revenue shares around 40% are standard. VenuTent's launch prices sit deliberately at the local, provable end of that range rather than above it.</div>
+<div class="note-box" style="margin-top:1rem"><strong>Timing, stated plainly:</strong> ad sales start after the pilot venues are live and their foot traffic can be shown to advertisers. No audience numbers are invented here — an advertiser is buying real guests in real rooms, and that has to be demonstrated, not claimed. One venue's tables are not an advertising product; a market's worth of screens is. The ad layer switches on market by market, only once enough screens are live there to be worth an advertiser's money. Pilot venues are promised founding terms when it does: the screens that built the network share in it first.</div>
 <p class="fineprint">The investor read: the subscription is the floor, advertising is the multiplier. Media revenue carries none of the per-venue hardware and install cost the subscription carries, and every new venue makes the spare slots on every existing screen worth more — the network is the asset, and it only exists because the signage business built it first.</p>
 </div></section>
 
@@ -1226,6 +1287,36 @@ function run(el){var target=parseInt(el.getAttribute("data-count"),10);if(reduce
 if(!("IntersectionObserver" in window)){els.forEach(run);return;}
 var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target);}});},{threshold:.4});
 els.forEach(function(el){io.observe(el);});
+})();
+</script>
+<script>
+(function(){
+var slider=document.getElementById("adSlots");if(!slider)return;
+var out=document.getElementById("adSlotsOut");
+var bVenu=document.getElementById("shareVenu"),bVenue=document.getElementById("shareVenue");
+var share=0.40;
+var money=function(n){return "C$"+n.toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});};
+var whole=function(n){return "C$"+Math.round(n).toLocaleString("en-CA");};
+function calc(){
+var slots=parseInt(slider.value,10);
+out.textContent=slots;
+var sales=slots*39;
+var keep=sales*share;
+document.getElementById("adOutSales").textContent=whole(sales);
+document.getElementById("adOutKeep").textContent=money(keep);
+var cover=document.getElementById("adOutCover"),note=document.getElementById("adOutCoverNote");
+var pct=Math.round(keep/64*100);
+cover.textContent=pct+"%";
+if(keep<=0){note.textContent="of the C$64/month bundle covered — sell a slot to start offsetting it";}
+else if(keep<64){note.textContent="of the C$64/month bundle covered — "+money(64-keep)+" left to pay";}
+else if(Math.abs(keep-64)<0.005){note.textContent="of the C$64/month bundle covered — the ads pay for the screens in full";}
+else{note.textContent="of the C$64/month bundle covered — "+money(keep-64)+" a month beyond the bundle";}
+}
+function setShare(v,venu){share=v;bVenu.setAttribute("aria-pressed",venu?"true":"false");bVenue.setAttribute("aria-pressed",venu?"false":"true");calc();}
+bVenu.addEventListener("click",function(){setShare(0.40,true);});
+bVenue.addEventListener("click",function(){setShare(0.70,false);});
+slider.addEventListener("input",calc);
+calc();
 })();
 </script>
 </body>
